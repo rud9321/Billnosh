@@ -1,0 +1,34 @@
+{
+  "name": "billnosh",
+  "private": true,
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@10.32.1",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "pnpm run build:web && pnpm run build:rust",
+    "build:web": "turbo run build",
+    "build:rust": "cargo build --workspace",
+    "lint": "pnpm run lint:web && pnpm run lint:rust",
+    "lint:web": "turbo run lint",
+    "lint:rust": "cargo fmt --all -- --check && cargo clippy --workspace --all-targets -- -D warnings",
+    "typecheck": "pnpm run typecheck:web && pnpm run typecheck:rust",
+    "typecheck:web": "turbo run typecheck",
+    "typecheck:rust": "cargo check --workspace --all-targets",
+    "test": "pnpm run test:web && pnpm run test:rust",
+    "test:web": "turbo run test",
+    "test:rust": "cargo test --workspace",
+    "test:e2e": "pnpm --filter @billnosh/e2e test:e2e",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:migrate": "sqlx migrate run --source database/migrations",
+    "generate:api": "node scripts/generate-api/index.mjs"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.13.0",
+    "prettier": "^3.10.2",
+    "turbo": "^2.11.14"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "@billnosh/e2e",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "test:e2e": "playwright test --pass-with-no-tests",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@billnosh/config": "workspace:*",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.0.0",
+    "typescript": "^5.9.3"
+  }
+}

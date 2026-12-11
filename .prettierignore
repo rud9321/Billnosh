@@ -1,0 +1,9 @@
+pnpm-lock.yaml
+target/
+.next/
+.turbo/
+coverage/
+playwright-report/
+test-results/
+packages/api-client/openapi.json
+packages/api-client/src/schema.d.ts

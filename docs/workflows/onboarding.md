@@ -1,0 +1,63 @@
+# Billnosh developer onboarding
+
+[Documentation home](../README.md) | [Workflow](README.md) |
+[Frontend](../frontend/README.md) | [Backend](../backend/README.md)
+
+## 1. Install tools
+
+| Tool             | Version                                | Notes                                                                                    |
+| ---------------- | -------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Node.js          | 26 LTS (`.node-version`), minimum 20.9 | Use a version manager that reads `.node-version` (fnm, nvm-windows, volta).              |
+| pnpm             | 10.32.1                                | `npm install --global pnpm@10.32.1`, or Corepack if available.                           |
+| Rust             | 1.100.1                                | Install rustup; it reads `rust-toolchain.toml` and installs the pinned toolchain.        |
+| MSVC build tools | Windows only                           | Needed to _build_ or _test_ Rust (linker). `cargo check`/`clippy` work without it.       |
+| Docker + Compose | Recent                                 | Local services.                                                                          |
+| SQLx CLI         | 0.9                                    | `cargo install sqlx-cli --no-default-features --features rustls,postgres` (when needed). |
+| cargo-deny       | latest                                 | `cargo install cargo-deny` (license/advisory checks).                                    |
+
+Frontend-only contributors can skip Rust and use the `:web` scripts.
+
+## 2. Set up the workspace
+
+```powershell
+git clone <repository-url> billnosh   # or use the existing folder
+cd billnosh
+Copy-Item .env.example .env           # macOS/Linux: cp .env.example .env
+# Edit .env: replace every "replace-with-..." value with a local-only secret.
+pnpm install
+docker compose up -d
+docker compose ps                     # wait until postgres, valkey, mailpit are healthy
+pnpm dev                              # http://localhost:3000 (root page is intentionally blank)
+```
+
+Optional: `docker compose --profile observability up -d` for Grafana on
+http://localhost:3001. Mailpit's inbox is at http://localhost:8025.
+
+## 3. Commands
+
+| Command                                            | What it does today                                                                                                         |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`                                         | Starts the web dev server. No API runs yet.                                                                                |
+| `pnpm lint:web` / `typecheck:web` / `test:web`     | ESLint, TypeScript, Vitest (passes with no tests).                                                                         |
+| `pnpm build:web`                                   | Production build of the web app.                                                                                           |
+| `pnpm lint:rust`                                   | `cargo fmt --check` + Clippy with warnings denied.                                                                         |
+| `pnpm typecheck:rust` / `test:rust` / `build:rust` | `cargo check`, `cargo test`, `cargo build`.                                                                                |
+| `pnpm lint` / `typecheck` / `test` / `build`       | Web then Rust.                                                                                                             |
+| `pnpm test:e2e`                                    | Playwright; first run `pnpm --filter @billnosh/e2e exec playwright install chromium`. Starts the dev server automatically. |
+| `pnpm format` / `format:check`                     | Prettier (TS, JSON, YAML, Markdown). Rust: `cargo fmt --all`.                                                              |
+| `pnpm db:migrate`                                  | SQLx migrations; needs SQLx CLI and `DATABASE_URL` in your shell. None exist yet.                                          |
+| `pnpm generate:api`                                | Generates API types; fails with a clear message until an OpenAPI file exists.                                              |
+| `cargo deny check`                                 | Rust license/advisory/source policy.                                                                                       |
+
+Use `pnpm --filter @billnosh/web <script>` to run a single package's script.
+
+## 4. Things to know
+
+- Compose reads `.env` for its own variables; it does not export them to your
+  shell. Set `DATABASE_URL` yourself for SQLx.
+- Editors should honor `.editorconfig`; Git normalizes line endings via
+  `.gitattributes` (LF, except PowerShell/batch files).
+- CI (`.github/workflows/ci.yml`) runs format, lint, typecheck, tests, and
+  build for the web side, and fmt, Clippy, tests, and cargo-deny for Rust,
+  only when those areas change.
+- Read [CONTRIBUTING.md](../../CONTRIBUTING.md) before your first change.

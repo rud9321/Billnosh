@@ -1,0 +1,14 @@
+# Code owners are requested for review automatically.
+# Replace the commented examples with real GitHub users or teams once the
+# repository and teams exist. Later matching rules take precedence.
+#
+# *                    @billnosh/maintainers
+# /apps/web/           @billnosh/frontend
+# /packages/           @billnosh/frontend
+# /apps/api/           @billnosh/backend
+# /apps/worker/        @billnosh/backend
+# /crates/             @billnosh/backend
+# /database/           @billnosh/backend
+# /infrastructure/     @billnosh/platform
+# /.github/            @billnosh/platform
+# /docs/               @billnosh/maintainers
