@@ -33,6 +33,7 @@ billnosh-tenancy = { path = "crates/tenancy" }
 anyhow = "1.0.105"
 argon2 = "0.6.0"
 axum = "0.8.9"
+dotenvy = "0.15.7"
 fred = "10.1.0"
 rust_decimal = "1.43.0"
 serde = { version = "1.0.230", features = ["derive"] }

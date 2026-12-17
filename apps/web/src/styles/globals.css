@@ -1,1 +1,114 @@
 @import "tailwindcss";
+
+:root {
+  /* Brand from Billnosh logo */
+  --bn-navy: #002150;
+  --bn-navy-deep: #001536;
+  --bn-orange: #f86800;
+  --bn-orange-deep: #de5a00;
+  --bn-paper: #f5f6f8;
+  --bn-ink: #002150;
+  --bn-mute: #5a6478;
+  --bn-line: #d8dde6;
+  --background: var(--bn-paper);
+  --foreground: var(--bn-ink);
+}
+
+@theme inline {
+  --color-bn-navy: var(--bn-navy);
+  --color-bn-navy-deep: var(--bn-navy-deep);
+  --color-bn-orange: var(--bn-orange);
+  --color-bn-orange-deep: var(--bn-orange-deep);
+  --color-bn-paper: var(--bn-paper);
+  --color-bn-ink: var(--bn-ink);
+  --color-bn-mute: var(--bn-mute);
+  --color-bn-line: var(--bn-line);
+  --font-display: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--bn-paper);
+    color: var(--bn-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+@keyframes bn-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bn-ken {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes bn-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.bn-rise {
+  animation: bn-rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.bn-rise-delay-1 {
+  animation-delay: 0.1s;
+}
+
+.bn-rise-delay-2 {
+  animation-delay: 0.2s;
+}
+
+.bn-rise-delay-3 {
+  animation-delay: 0.3s;
+}
+
+.bn-ken {
+  animation: bn-ken 22s ease-out forwards;
+}
+
+.bn-fade {
+  animation: bn-fade 1.1s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bn-rise,
+  .bn-ken,
+  .bn-fade {
+    animation: none !important;
+  }
+}
