@@ -5,10 +5,11 @@
 
 ## Current state
 
-No HTTP endpoint, WebSocket, OpenAPI document, or generated client exists.
-`apps/api` is a placeholder binary. `packages/api-client` is an empty
-directory. `pnpm generate:api` works but exits with an explanatory error until
-`packages/api-client/openapi.json` exists.
+Stage 0 exposes `GET /api/v1/health` (and `/healthz`) from `apps/api`. The
+OpenAPI document lives at `packages/api-client/openapi.json` and is exported
+with `pnpm openapi:export` (or `cargo run -p billnosh-api -- --export-openapi
+...`). `pnpm generate:api` regenerates `packages/api-client/src/schema.d.ts`.
+WebSockets and business endpoints are not implemented yet.
 
 ## Same-origin routing (D9)
 

@@ -6,11 +6,11 @@
 
 ## What exists today
 
-`apps/web` (`@billnosh/web`) is a Next.js 16 App Router app with a root layout
-and an intentionally empty root page. Route-group folders exist but contain no
-pages or layouts yet. Tailwind 4, TypeScript (via `@billnosh/config`), ESLint,
-Vitest, and shadcn/ui configuration (`components.json`) are in place. No
-shadcn components, screens, providers, auth flow, or API integration exist.
+`apps/web` (`@billnosh/web`) is a Next.js 16 App Router app with a branded
+landing page, route-group layout shells, a Stage 0 `Button` primitive, and a
+typed `@billnosh/api-client` wired through same-origin `/api` rewrites to the
+Rust API. Auth, POS, kitchen, and back-office feature screens are not built
+yet (login is a layout shell only).
 
 ## Route groups and URLs
 
