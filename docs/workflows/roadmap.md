@@ -11,12 +11,11 @@ to the next major module.
 
 ## Current checkpoint
 
-The foundation scaffold and tooling are in place; no product feature exists.
-The web root renders nothing; the API and worker do not serve traffic; the
-database has no business tables; and no OpenAPI contract exists. Formatting,
-linting, unit/e2e test runners, cargo-deny, and CI are configured, and the
-Rust workspace was validated in a `rust:1.100` container. Check the current
-environment instead of assuming any of this remains true.
+Stage 0 runnable foundation is in place: marketing landing page, minimal Rust
+API with `/api/v1/health`, SQLx foundation migration, OpenAPI export +
+`@billnosh/api-client`, Next.js same-origin `/api` proxy, and route-group
+layout shells. No Stage 1 product features (auth, tenancy, POS) exist yet.
+Check the current environment instead of assuming any of this remains true.
 
 ## Stage 0 — Foundation
 
@@ -28,16 +27,13 @@ environment instead of assuming any of this remains true.
       pipeline, multi-business users, and the customer ordering URL.
 - [x] Pin toolchains and dependencies; add Cargo lockfile, formatting,
       workspace lints, cargo-deny, Vitest, Playwright, and CI.
-- [ ] When explicitly approved: a runnable minimal API with health endpoint,
-      configuration, tracing, database pool, OpenAPI export, generated
-      `@billnosh/api-client` package, frontend/API connection through a
-      local same-origin proxy, first SQLx migration workflow, and a basic
-      design system (shadcn/ui initialization and layouts per route group).
+- [x] Runnable minimal API with health endpoint, configuration, tracing,
+      database pool, OpenAPI export, generated `@billnosh/api-client` package,
+      frontend/API connection through a local same-origin proxy, first SQLx
+      migration workflow, and a basic design system (button primitive and
+      layouts per route group).
 - [ ] Verify independent development, reproducible setup, health and failure
       behavior, automated checks, and handoff documentation.
-
-The unchecked items are future Stage 0 work. A minimal running API would change
-the current no-endpoint scaffold and requires approval.
 
 ## Stage 1 — Multi-tenant SaaS
 

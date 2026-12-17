@@ -24,7 +24,10 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "db:migrate": "sqlx migrate run --source database/migrations",
-    "generate:api": "node scripts/generate-api/index.mjs"
+    "generate:api": "node scripts/generate-api/index.mjs",
+    "dev:api": "cargo run -p billnosh-api",
+    "dev:web": "pnpm --filter @billnosh/web dev",
+    "openapi:export": "cargo run -p billnosh-api -- --export-openapi packages/api-client/openapi.json"
   },
   "devDependencies": {
     "openapi-typescript": "^7.13.0",

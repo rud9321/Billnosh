@@ -6,11 +6,11 @@
 
 ## What exists today
 
-`apps/api` and `apps/worker` are binaries that print a message and exit.
-There is no listener, database connection, job processor, or handler. The
-workspace (edition 2024, Rust 1.100.1 pinned in `rust-toolchain.toml`) has 20
-members and passes `cargo fmt`, `cargo check`, `cargo clippy -D warnings`,
-and `cargo test`. `Cargo.lock` is committed.
+`apps/api` listens on `API_HOST`/`API_PORT` (default `127.0.0.1:8080`), loads
+config from the environment, connects through `billnosh-db`, runs SQLx
+migrations, and serves `GET /api/v1/health`. OpenAPI export is available via
+`--export-openapi`. `apps/worker` remains a placeholder. The workspace
+(edition 2024, Rust 1.100.1 pinned in `rust-toolchain.toml`) has 20 members.
 
 ## Workspace conventions
 
