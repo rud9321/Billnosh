@@ -14,7 +14,8 @@ to the next major module.
 Stage 0 runnable foundation is in place: marketing landing page, minimal Rust
 API with `/api/v1/health`, SQLx foundation migration, OpenAPI export +
 `@billnosh/api-client`, Next.js same-origin `/api` proxy, and route-group
-layout shells. No Stage 1 product features (auth, tenancy, POS) exist yet.
+layout shells. Stage 1 requirements and wireframes are in review
+([Stage 1](stage-1.md)). Auth, tenancy APIs, and POS are not implemented yet.
 Check the current environment instead of assuming any of this remains true.
 
 ## Stage 0 — Foundation

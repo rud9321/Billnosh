@@ -52,7 +52,8 @@ existing scaffold. Documentation is not an instruction to implement a roadmap.
 - [Deployment](deployment/README.md): local infrastructure and future
   production concerns.
 - [Contributor workflow](workflows/README.md), [onboarding](workflows/onboarding.md),
-  [roadmap](workflows/roadmap.md), [restaurant workflows](workflows/restaurant-operations.md),
+  [roadmap](workflows/roadmap.md), [Stage 1 requirements](workflows/stage-1.md),
+  [restaurant workflows](workflows/restaurant-operations.md),
   and [testing](workflows/testing.md).
 
 ## How to interpret these documents

@@ -7,10 +7,10 @@
 ## What exists today
 
 `apps/web` (`@billnosh/web`) is a Next.js 16 App Router app with a branded
-landing page, route-group layout shells, a Stage 0 `Button` primitive, and a
+landing page, route-group layouts, a Stage 0 `Button` primitive, and a
 typed `@billnosh/api-client` wired through same-origin `/api` rewrites to the
-Rust API. Auth, POS, kitchen, and back-office feature screens are not built
-yet (login is a layout shell only).
+Rust API. Stage 1 screens exist as clickable wireframes for UI review.
+Authentication and tenant APIs are not implemented yet.
 
 ## Route groups and URLs
 
