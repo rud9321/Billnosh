@@ -2,7 +2,8 @@
 
 [Documentation home](../README.md) | [Architecture](../architecture/README.md) |
 [Database](../database/README.md) | [API](../api/README.md) |
-[Security](../security/README.md)
+[Security](../security/README.md) |
+[Product plan](../workflows/product-plan.md)
 
 ## What exists today
 
@@ -35,22 +36,25 @@ and `cargo test`. `Cargo.lock` is committed.
 | `db`            | Connection pool, tenant-scoped transactions, outbox and job-table plumbing. |
 | `audit`         | Append-only audit log of important actions.                                 |
 | `auth`          | Credentials, sessions, password hashing.                                    |
-| `tenancy`       | Businesses, outlets, memberships, and the resolved tenant context.          |
-| `permissions`   | Roles, permissions, and authorization checks per business and outlet.       |
-| `employees`     | Staff profiles, invitations, and outlet assignments.                        |
+| `tenancy`       | Platform-provisioned businesses, outlets, memberships, and resolved tenant context. |
+| `permissions`   | Roles, permissions, and checks per business/outlet; additive grants constrained by organization policy. |
+| `employees`     | POS employee profiles, secure onboarding, invitations, assignments, activation, and offboarding. |
 | `subscriptions` | Plans, subscription state, and limits.                                      |
-| `catalog`       | Menus, categories, products, variants, modifiers, prices, outlet overrides. |
+| `catalog`       | Typed catalog, organization menus, outlet assignment/inheritance, local overrides, variants, modifiers, shortcodes, and pricing. |
 | `dining`        | Floors, tables, seats, layout, table status, QR tokens.                     |
 | `customers`     | Customer records for takeaway, delivery, and QR orders.                     |
 | `orders`        | Orders from every source, items, modifiers, lifecycle, order events.        |
 | `kitchen`       | Kitchen stations, KOTs, item preparation status.                            |
-| `billing`       | Bills, discounts, GST and service-charge calculation, tax snapshots.        |
+| `billing`       | POS bills, tax/discount/coupon calculation, organization document settings, immutable tax/price snapshots, and correction workflows. |
 | `payments`      | Payment transactions, split/partial payments, refunds, provider adapters.   |
-| `integrations`  | Delivery-platform adapters, webhook intake, order normalization.            |
+| `integrations`  | Provider-specific menu mappings/publishing, delivery adapters, webhooks, order normalization, retries, and reconciliation. |
 | `notifications` | Email (Mailpit locally) and in-app notifications.                           |
 | `reports`       | Read-only analytics queries. Never writes business data.                    |
 
-Future crates (`inventory`, `purchasing`, `suppliers`) are added at Stage 11.
+Future crates (`inventory`, and as scope requires `purchasing`/`suppliers`) are
+planned for Stage 11. Do not create empty crates before their approved module
+work. The order/KOT event contract must be designed earlier so recipe
+consumption can be integrated without reversing crate dependencies.
 
 ### Dependency direction
 
@@ -64,8 +68,10 @@ plan boundaries before code needs them.
 4. employees, subscriptions, catalog, dining, customers
 5. orders
 6. kitchen, billing
-7. payments, integrations, notifications
-8. reports (read-only, may read any earlier layer)
+7. inventory (future; consumes catalog/order/kitchen events without a reverse
+   dependency)
+8. payments, integrations, notifications
+9. reports (read-only, may read any earlier layer)
 apps/api and apps/worker compose all of the above.
 ```
 
@@ -93,17 +99,30 @@ case, and map the result to the OpenAPI contract.
 - Resolve the actor and tenant context in middleware; pass it explicitly into
   every use case and repository call that touches tenant data.
 - Use transactions for consistency; preserve price and tax snapshots on bills.
+- Keep organization menu inheritance and outlet overrides explicit in the
+  domain. Cross-organization imports are independent copies; private menu
+  authorization is not approved and must default to deny.
+- Keep channel-specific fields and external IDs in integration mappings.
+  Billnosh remains the catalog source of truth; channel edits require review
+  before adoption.
+- Inventory consumption is triggered once when order items are
+  confirmed/fired to KOT. Use idempotent event handling and compensating
+  stock-movement records for cancellation/wastage; bill payment and reprints
+  never trigger another deduction.
+- Finalized invoices are corrected/voided through explicit audited records;
+  dispatched KOT changes are amendments rather than silent mutation.
 - Make payment and external operations idempotent and reconcilable.
 - Use `tracing` with JSON output (`tracing-subscriber`); never log secrets,
   card data, or unnecessary personal data. Propagate request IDs (`tower-http`).
 - Background work goes through the PostgreSQL job table processed by
   `apps/worker`, with retries and idempotent handlers.
-- Test domain logic with unit tests and database code with `#[sqlx::test]`
-  against a real PostgreSQL; include tenant-isolation and concurrency cases.
+- Validate approved behavior with appropriate existing checks. Do not add test
+  cases or test files until explicitly requested.
 
 ## Starting an approved module
 
-Read the [roadmap](../workflows/roadmap.md), [product](../product.md), and
+Read the [roadmap](../workflows/roadmap.md), [product](../product.md),
+[product plan](../workflows/product-plan.md), and
 [decisions](../architecture/decisions.md). Agree actors, permissions, crate
-ownership, schema changes, API contract, errors, audit needs, and tests.
+ownership, schema changes, API contract, errors, audit needs, and validation.
 Implement only the approved scope, update docs, demonstrate, and get review.

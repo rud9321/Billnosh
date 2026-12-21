@@ -1,11 +1,14 @@
 # Billnosh testing strategy
 
 [Documentation home](../README.md) | [Roadmap](roadmap.md) |
-[Security](../security/README.md)
+[Security](../security/README.md) |
+[Product plan](product-plan.md)
 
 ## Current state
 
 Test runners are configured but no product tests exist yet:
+Do not create test cases or test files until the user explicitly requests them.
+The coverage areas below are future guidance, not authorization to add tests.
 
 | Layer      | Tool                                       | Location / command                                                                   |
 | ---------- | ------------------------------------------ | ------------------------------------------------------------------------------------ |
@@ -37,7 +40,7 @@ Use only synthetic data in tests and fixtures.
 
 1. Tenant and outlet isolation: ID substitution, unassigned outlets, users in
    several businesses, reports, exports, jobs, WebSocket subscriptions, role
-   changes.
+   changes, superadmin actions, and public/private menu sharing/imports.
 2. Money: exact decimals, discounts, GST configuration, rounding rule, price
    and tax snapshots, refunds, reconciliation (rules approved by an expert).
 3. Concurrency: simultaneous edits to orders and bills, duplicate payment
@@ -46,6 +49,17 @@ Use only synthetic data in tests and fixtures.
    payments, including cancellation and partial fulfillment.
 5. QR tokens: scope, expiry/rotation, table transfer, abuse.
 6. Integrations: provider failure, delayed or duplicate webhooks, retries.
-7. Future offline: conflicts, duplicate operations, sync and reconciliation.
+7. Inventory: duplicate KOT events, recipe-version changes, variant/add-on
+   quantities, cancellation before/after preparation, wastage, transfers,
+   count adjustments, unit conversions, expiry/batches, and reconciliation
+   with POS sales.
+8. Menu inheritance and publishing: organization changes update inherited
+   items but preserve local items/overrides; public imports are independent;
+   private menus deny cross-organization reads; provider updates do not
+   silently overwrite Billnosh catalog data.
+9. POS usability: shortcodes do not collide or resolve to disabled/wrong
+   outlet items; quantity/variant/add-on flows work with keyboard, touch,
+   terminal, and tablet layouts.
+10. Future offline: conflicts, duplicate operations, sync and reconciliation.
 
-Add regression tests for every fixed defect.
+When the user requests tests, consider focused regression coverage for defects.

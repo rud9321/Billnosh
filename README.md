@@ -7,7 +7,10 @@ documentation. There are no business features, API endpoints, database
 schemas, or production deployment yet.
 
 Start with the [documentation guide](docs/README.md), then read
-[CONTRIBUTING.md](CONTRIBUTING.md) before changing anything.
+[CONTRIBUTING.md](CONTRIBUTING.md) before changing anything. Product scope,
+agreed decisions, staged delivery, and AI-agent guidance are in the
+[product and implementation plan](docs/workflows/product-plan.md) and
+[roadmap](docs/workflows/roadmap.md).
 
 ## Repository layout
 

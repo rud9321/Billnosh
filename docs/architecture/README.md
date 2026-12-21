@@ -1,7 +1,8 @@
 # Billnosh architecture
 
 [Documentation home](../README.md) | [Product](../product.md) |
-[Decisions](decisions.md) | [Roadmap](../workflows/roadmap.md)
+[Decisions](decisions.md) | [Roadmap](../workflows/roadmap.md) |
+[Product plan](../workflows/product-plan.md)
 
 ## Status
 
@@ -83,3 +84,7 @@ Prefer open-source dependencies and review each license before adoption.
 4. Organize by business capability; add crates or abstractions only for real needs.
 5. Plan for inventory, desktop, mobile, and offline without building them early.
 6. API and schema changes are reviewed and kept compatible once clients rely on them.
+7. Keep organization menus, outlet overrides, and provider-channel mappings
+   distinct; the Billnosh catalog remains the source of truth.
+8. Link inventory consumption to confirmed KOT items through idempotent
+   events; financial payment state is not an inventory trigger.

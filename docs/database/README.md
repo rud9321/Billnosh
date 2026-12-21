@@ -1,7 +1,8 @@
 # Billnosh database guide
 
 [Documentation home](../README.md) | [Security](../security/README.md) |
-[Backend](../backend/README.md) | [Decision register](../architecture/decisions.md)
+[Backend](../backend/README.md) | [Decision register](../architecture/decisions.md) |
+[Product plan](../workflows/product-plan.md)
 
 ## Current state
 
@@ -31,11 +32,16 @@ Platform
   -> Users -> business memberships (many businesses per user) -> outlet assignments
   -> Roles / permissions -> scoped grants
 
-Business -> catalog (categories, products, variants, modifiers)
+Business -> catalog (menus, categories, products, variants, modifier groups)
+Menu -> outlet assignments -> inherited items / outlet-local items / overrides
+Menu -> shareable template copy (independent destination ownership)
+Catalog -> channel mappings (provider IDs, prices, availability, sync state)
 Outlet   -> catalog overrides, floors, tables, seats, QR tokens, kitchen stations, staff
 Outlet   -> orders -> items / modifiers / events
 Order    -> kitchen tickets -> ticket items
 Order    -> bills -> bill items; payments -> transactions; refunds
+Confirmed KOT item -> recipe consumption -> append-only stock movements
+Business -> inventory locations (outlets / central kitchens) -> transfers
 ```
 
 Cardinalities and foreign keys are decided per module. Orders, bills, KOTs,
@@ -49,17 +55,23 @@ stations, and delivery sources work.
 | `auth`                      | users, user_credentials, sessions                                                     |
 | `tenancy`                   | businesses, business_members, outlets, outlet_members                                 |
 | `permissions`               | roles, permissions, role_permissions, member_roles                                    |
-| `catalog`                   | menu_categories, products, product_variants, product_modifiers, outlet_menu_overrides |
+| `catalog`                   | menus, outlet menu assignments, categories, products, variants, modifier groups/options, outlet overrides |
 | `dining`                    | floors, restaurant_tables, table_seats, table_qr_tokens                               |
 | `orders`                    | orders, order_items, order_item_modifiers, order_events                               |
 | `kitchen`                   | kitchen_stations, kitchen_tickets, kitchen_ticket_items                               |
-| `billing` / `payments`      | bills, bill_items, payments, payment_transactions, refunds                            |
+| `billing` / `payments`      | bills, bill items, tax/price snapshots, correction records, payments, transactions, refunds |
 | `subscriptions`             | subscription_plans, subscriptions, subscription_features                              |
 | `audit`                     | audit_logs                                                                            |
 | `db`                        | outbox_events, jobs                                                                   |
-| future inventory (Stage 11) | ingredients, recipes, recipe_items, suppliers, purchase_orders, stock_movements       |
+| future inventory (Stage 11) | ingredients, units/conversions, recipes, recipe components, suppliers, purchase orders, receipts, stock movements, locations, transfers, counts, waste, batches/expiry |
+| future accounting (Stage 13) | sales/purchase documents, credit/debit notes, customer/supplier balances, payment reconciliation |
 
 Create tables only with the module that needs them.
+
+This is a conceptual map, not an approved schema. Names above are examples;
+do not create tables from this document without module-specific modeling and
+approval. In particular, keep serving size, recipe ingredient quantity, stock
+quantity/availability, and order-line quantity as distinct concepts.
 
 ## Integrity and tenancy requirements
 
@@ -72,9 +84,27 @@ Create tables only with the module that needs them.
   connections never leak context. Not configured yet.
 - Bills keep historical prices, tax rates, discounts, and the rounding rule
   used, so later menu or tax changes never rewrite settled history.
+- Platform tax defaults are versioned. New organizations can choose the
+  current default or configure their own; later platform updates do not
+  silently mutate existing organizations. Outlet overrides require explicit
+  organization-owner enablement.
 - Payment operations use idempotency keys and transactions.
 - GST/invoice rules require qualified review before implementation.
-- Inventory uses an append-only stock-movement ledger with correction entries.
+- Inventory uses an append-only stock-movement ledger with compensating
+  entries, not silent historical edits. Recipe consumption is tied to
+  confirmed/fired KOT items and is idempotent; cancellations use reversal or
+  wastage movements depending on preparation state. Payment/reprint is not an
+  inventory trigger.
+- Organization menu updates propagate to inherited outlet items; local
+  products and explicit overrides are preserved. Cross-organization
+  shareable-menu imports create independent copies. Private-menu access is
+  unapproved and must default to deny.
+- Provider-specific menu identifiers, supported fields, and synchronization
+  state must not be conflated with canonical Billnosh catalog records.
+- Planned historical invoice imports preserve available source identifiers,
+  amounts and provenance as read-only history for reports. Do not silently
+  invent missing amounts or create new invoice, payment, or stock events;
+  duplicate detection and reconciliation rules remain open.
 
 ## Working with migrations
 

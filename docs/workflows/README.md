@@ -2,18 +2,21 @@
 
 [Documentation home](../README.md) | [Onboarding](onboarding.md) |
 [Roadmap](roadmap.md) | [Testing](testing.md) |
+[Product plan](product-plan.md) |
 [Decision register](../architecture/decisions.md)
 
 ## Start here
 
 1. Read the [documentation index](../README.md), product requirements,
-   architecture, roadmap, decision register, and discipline-specific guide.
+   [product and implementation plan](product-plan.md), architecture, roadmap,
+   decision register, and discipline-specific guide.
 2. Inspect the actual repository and current task before making assumptions.
    The existence of a directory or dependency is not proof of a feature.
 3. Identify the approved stage and exact task. Ask for clarification when
    product, security, tax, scope, or architecture decisions are unresolved.
-4. Do not advance to Stage 1 or implement future modules without approval.
-   Treat examples as planning inputs, not executable requirements.
+4. Do not implement future modules without explicit stage approval. The
+   product plan and roadmap describe intended capabilities, not implemented
+   behavior or authorization to begin development.
 
 ## For each approved module
 
@@ -24,8 +27,9 @@
    contracts, error behavior, audit needs, and operational implications.
 4. Implement backend and frontend only within the approved module. Preserve
    independently developable boundaries and server-authoritative rules.
-5. Add focused automated tests, including isolation and financial cases where
-   relevant; verify responsiveness, accessibility, failures, and recovery.
+5. Validate with relevant existing checks, including isolation and financial
+   behavior where relevant; verify responsiveness, accessibility, failures,
+   and recovery. Do not create test cases or files until explicitly requested.
 6. Document how to run and verify the feature, demonstrate it, and obtain
    review before proceeding to the next major module.
 

@@ -17,8 +17,9 @@ not mean the feature is available.
 
 **Approval gate:** No Stage 1 feature work is approved by these documents.
 For each major module, finalize requirements, prepare wireframes where
-applicable, obtain UI and implementation approval, implement and test the
-module, demonstrate it, and obtain review before starting the next one.
+applicable, obtain UI and implementation approval, implement and validate the
+module, demonstrate it, and obtain review before starting the next one. Do not
+create test cases or test files until explicitly requested.
 Stage 0 foundation work also needs its own approval when it goes beyond the
 existing scaffold. Documentation is not an instruction to implement a roadmap.
 
@@ -27,9 +28,9 @@ existing scaffold. Documentation is not an instruction to implement a roadmap.
 | Reader                      | Suggested reading order                                                                                                                                                  |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Everyone                    | This page, [product requirements](product.md), [architecture](architecture/README.md), [roadmap](workflows/roadmap.md)                                                   |
-| Frontend developer          | [Onboarding](workflows/onboarding.md), [frontend](frontend/README.md), [API](api/README.md), [testing](workflows/testing.md)                                             |
-| Backend developer           | [Onboarding](workflows/onboarding.md), [backend](backend/README.md), [database](database/README.md), [security](security/README.md), [API](api/README.md)                |
-| Product, design, or QA      | [Product requirements](product.md), [roadmap](workflows/roadmap.md), [frontend](frontend/README.md), [testing](workflows/testing.md)                                     |
+| Frontend developer          | [Onboarding](workflows/onboarding.md), [frontend](frontend/README.md), [product plan](workflows/product-plan.md), [API](api/README.md), [testing](workflows/testing.md) |
+| Backend developer           | [Onboarding](workflows/onboarding.md), [backend](backend/README.md), [product plan](workflows/product-plan.md), [database](database/README.md), [roles and permissions](security/roles-and-permissions.md), [API](api/README.md) |
+| Product, design, or QA      | [Product requirements](product.md), [product plan](workflows/product-plan.md), [roadmap](workflows/roadmap.md), [frontend](frontend/README.md), [testing](workflows/testing.md) |
 | Operations                  | [Onboarding](workflows/onboarding.md), [deployment](deployment/README.md), [security](security/README.md)                                                                |
 | AI agent or new contributor | [Contributing guide](../CONTRIBUTING.md), [contributor workflow](workflows/README.md), [decisions](architecture/decisions.md), and the documents for the assigned module |
 
@@ -41,6 +42,11 @@ existing scaffold. Documentation is not an instruction to implement a roadmap.
   and responsibilities.
 - [Decision register](architecture/decisions.md): agreed directions,
   recommendations, and open questions.
+- [Product and implementation plan](workflows/product-plan.md): consolidated
+  product decisions, menu/provider plan, POS/inventory workflows, staged
+  delivery, estimates, blockers, and instructions for AI contributors.
+- [Restaurant capability baseline](workflows/capability-baseline.md):
+  planned capabilities, outstanding operational details, and stage mapping.
 - [Database](database/README.md): conceptual model, data integrity, and
   migration expectations.
 - [API](api/README.md): planned REST, OpenAPI, and real-time contracts.
@@ -49,6 +55,9 @@ existing scaffold. Documentation is not an instruction to implement a roadmap.
 - [Backend](backend/README.md): Rust domain boundaries and development
   principles.
 - [Security](security/README.md): tenant isolation and security requirements.
+- [Roles and permissions](security/roles-and-permissions.md): planned
+  organization/outlet access scopes, role combination, default role families,
+  sensitive operations, and unresolved grants.
 - [Deployment](deployment/README.md): local infrastructure and future
   production concerns.
 - [Contributor workflow](workflows/README.md), [onboarding](workflows/onboarding.md),
@@ -65,7 +74,9 @@ that a control or feature has already been implemented.
 
 When decisions change, update the relevant document and
 [decision register](architecture/decisions.md), explain the impact, and avoid
-leaving conflicting instructions. The root
+leaving conflicting instructions. Keep the
+[product plan](workflows/product-plan.md) aligned with the product, roadmap,
+security, database, backend, and frontend guides. The root
 [README](../README.md) provides executable setup commands, the
 [contributing guide](../CONTRIBUTING.md) lists conventions and checks, and the
 root [project specification](../PROJECT_MASTER_SPEC.md) summarizes the

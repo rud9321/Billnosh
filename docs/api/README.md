@@ -2,6 +2,7 @@
 
 [Documentation home](../README.md) | [Backend](../backend/README.md) |
 [Frontend](../frontend/README.md) | [Security](../security/README.md)
+| [Product plan](../workflows/product-plan.md)
 
 ## Current state
 
@@ -48,6 +49,31 @@ Before adding an endpoint, agree: purpose, actor, business/outlet scope,
 request/response, validation, authorization, errors, transaction and
 idempotency needs, audit entries, compatibility, and tests.
 
+## Planned product contract boundaries
+
+These are planning constraints, not endpoint specifications:
+
+- Every organization/outlet menu, employee, tax setting, coupon, bill, and
+  inventory operation is authorized against server-resolved scope.
+- Planned data imports must enforce the same tenant/outlet scope and permissions.
+  Historical invoice migration preserves source records for read-only reports,
+  without issuing new invoices, creating payments, or deducting stock.
+- An organization can assign its menus to selected outlets. Imported
+  shareable menus are independent copies. Private cross-organization menu
+  access is unapproved and must default to deny.
+- Billnosh is the catalog source of truth. Provider-specific item IDs and
+  channel field mappings belong to integration contracts. External edits
+  should be returned as differences for review, not silently written into the
+  canonical catalog.
+- POS operations that confirm/fire KOT items must result in one
+  idempotent inventory-consumption event when inventory is introduced. Payment,
+  bill printing, and reprinting must not trigger inventory consumption.
+- Finalized invoice changes use explicit correction/void records; dispatched
+  KOT changes use amendments. API commands must preserve actor, reason where
+  required, and audit history.
+- Provider menu APIs must be implemented from current official contracts and
+  access agreements. Do not infer Swiggy/Zomato parity from marketing pages.
+
 ## Conventions still open
 
 Versioning (proposed `/api/v1`), error envelope, pagination/filtering,
@@ -71,6 +97,9 @@ instances, and clients re-fetch state after reconnecting.
 ## External integrations
 
 Delivery-provider and payment-gateway adapters live in `integrations` and
-`payments`. Webhooks need signature verification, replay protection,
-idempotency, normalization, retries, and reconciliation. Provider access
-(Swiggy, Zomato, gateways) must be confirmed commercially first.
+`payments`. Provider menu publishing is planned after the canonical Billnosh
+catalog; each provider adapter owns its external IDs, capabilities,
+validation, sync state, and errors. Webhooks need signature verification,
+replay protection, idempotency, normalization, retries, and reconciliation.
+Provider access (Swiggy, Zomato, gateways) must be confirmed commercially
+first.

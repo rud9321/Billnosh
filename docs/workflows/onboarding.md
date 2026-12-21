@@ -1,6 +1,7 @@
 # Billnosh developer onboarding
 
 [Documentation home](../README.md) | [Workflow](README.md) |
+[Product plan](product-plan.md) |
 [Frontend](../frontend/README.md) | [Backend](../backend/README.md)
 
 ## 1. Install tools
@@ -61,3 +62,7 @@ Use `pnpm --filter @billnosh/web <script>` to run a single package's script.
   build for the web side, and fmt, Clippy, tests, and cargo-deny for Rust,
   only when those areas change.
 - Read [CONTRIBUTING.md](../../CONTRIBUTING.md) before your first change.
+- Before planning product work, read the
+  [product and implementation plan](product-plan.md); it records agreed
+  decisions, open blockers, and the rule that a roadmap does not authorize
+  implementation.

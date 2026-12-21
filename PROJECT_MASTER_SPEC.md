@@ -14,6 +14,11 @@ user may belong to several businesses with separate roles in each. The first
 market is India with GST, designed so tax rules and jurisdictions can change.
 The initial deployment is central cloud SaaS; offline-capable desktop clients
 and mobile apps come later. See [product requirements](docs/product.md).
+The [product and implementation plan](docs/workflows/product-plan.md) records
+the agreed organization/outlet hierarchy, employee scope, menu sharing and
+channel strategy, POS speed/device requirements, tax/discount/coupon policies,
+invoice/KOT correction rules, inventory integration, data imports, and open
+decisions. Billnosh will use its own implementation and design.
 
 ## Non-negotiable architecture rules
 
@@ -32,6 +37,13 @@ and mobile apps come later. See [product requirements](docs/product.md).
    generated from it, never hand-written duplicates.
 8. Domain crates depend in one direction (see the
    [backend guide](docs/backend/README.md)); reports only read.
+9. Organization menus inherit to assigned outlets while preserving local
+   items/overrides. Public cross-organization menus are independent copies;
+   private-menu permissions are not yet approved.
+10. Billnosh is the catalog source of truth for future delivery integrations.
+    Provider-specific fields and external edits are reviewed through adapters.
+11. Recipe consumption is tied to confirmed/fired KOT items, once and
+    idempotently; invoice payment and reprints do not deduct inventory.
 
 ## Current foundation
 
@@ -45,7 +57,7 @@ and mobile apps come later. See [product requirements](docs/product.md).
 
 ## Delivery
 
-Development follows the approved [Stage 0–12 roadmap](docs/workflows/roadmap.md).
+Development follows the planned [Stage 0–13 roadmap](docs/workflows/roadmap.md).
 For every module: finalize requirements, wireframes and UI approval, agree
 data and API contracts, implement, test (including tenant isolation and
 financial cases), demonstrate, document, and obtain review before moving on.

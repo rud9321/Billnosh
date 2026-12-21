@@ -2,7 +2,8 @@
 
 [Documentation home](../README.md) | [Product](../product.md) |
 [API](../api/README.md) | [Roadmap](../workflows/roadmap.md) |
-[Testing](../workflows/testing.md)
+[Testing](../workflows/testing.md) |
+[Product plan](../workflows/product-plan.md)
 
 ## What exists today
 
@@ -23,7 +24,7 @@ full-screen layouts while the back office keeps a sidebar.
 | `(auth)`       | `/login`, `/register`, `/forgot-password`                                                                                          | Minimal, centered                     |
 | `(platform)`   | `/platform-admin/{dashboard,businesses,subscriptions,settings}`                                                                    | Platform admin shell                  |
 | `(backoffice)` | `/dashboard/{overview,outlets,employees,menus,products,floors,tables,payments,customers,integrations,reports,settings}`, `/orders` | Sidebar with business/outlet switcher |
-| `(pos)`        | `/pos`                                                                                                                             | Full-screen, touch-first              |
+| `(pos)`        | `/pos`                                                                                                                             | Full-screen, touch-first, keyboard-capable |
 | `(kitchen)`    | `/kitchen`                                                                                                                         | Full-screen KDS, large type           |
 | `(public)`     | `/order/[businessSlug]/[outletSlug]`                                                                                               | Customer-facing, mobile-first, SSR    |
 
@@ -67,16 +68,33 @@ shadcn components stay in `apps/web` until desktop needs them.
 
 ## UI requirements
 
-Modern, professional, accessible, responsive. Minimal clicks for frequent
-tasks. Touch-friendly POS. Readable KDS with station filters and timers. Owner
-views work on any device and show only authorized businesses and outlets.
-Wireframes and UI approval come before implementation.
+Modern, professional, accessible, responsive. The back-office menu editor and
+POS item picker are separate task-focused screens that use the same authorized
+catalog and API contracts.
+
+The initial POS targets desktop/touchscreen terminals and tablets. Keep one
+workflow and adapt the layout by viewport: desktop can show categories, item
+grid, and cart together; tablet layouts may collapse or rearrange panels.
+Support keyboard navigation/shortcuts as well as large touch targets. Plan
+favorites, search, item shortcodes, quantity entry, quick variants/add-ons, and
+clear out-of-stock states. Mobile owner/staff views should be usable; full
+cashier-POS-on-phone is later.
+
+Organization menu sharing and customer-facing publication are separate
+controls. Show imported public templates as independent copies. Private-menu
+sharing must remain denied until its permission model is approved.
+Channel-specific values and sync errors belong in integration workflows; do
+not silently import external channel changes into the Billnosh catalog.
+Readable KDS with station filters and timers remains a specialized layout.
+Owner views show only authorized businesses and outlets. Wireframes and UI
+approval come before implementation.
 
 ## Starting an approved module
 
-1. Read product, roadmap, API, security, and decisions for scope.
+1. Read product, product plan, roadmap, API, security, and decisions for scope.
 2. Confirm users, permissions, states, routes, API contract, edge cases.
 3. Wireframes → UI approval.
 4. Build in `src/features/<feature>`; add shadcn primitives as needed.
-5. Integrate generated API client; add Vitest and Playwright tests.
+5. Integrate the generated API client and validate the approved behavior.
+   Do not add test cases or test files until explicitly requested.
 6. Demonstrate, update docs, get review.
