@@ -72,13 +72,14 @@ Modern, professional, accessible, responsive. The back-office menu editor and
 POS item picker are separate task-focused screens that use the same authorized
 catalog and API contracts.
 
-The initial POS targets desktop/touchscreen terminals and tablets. Keep one
-workflow and adapt the layout by viewport: desktop can show categories, item
-grid, and cart together; tablet layouts may collapse or rearrange panels.
+The pilot POS targets desktop/touchscreen terminals, tablets, and phones,
+including full cashier functionality on phones. Keep one workflow and adapt
+the layout by viewport: desktop can show categories, item grid, and cart
+together; smaller layouts may collapse or rearrange panels.
 Support keyboard navigation/shortcuts as well as large touch targets. Plan
 favorites, search, item shortcodes, quantity entry, quick variants/add-ons, and
-clear out-of-stock states. Mobile owner/staff views should be usable; full
-cashier-POS-on-phone is later.
+clear out-of-stock states. Define supported devices, browser/native delivery,
+and offline behavior before implementation.
 
 Organization menu sharing and customer-facing publication are separate
 controls. Show imported public templates as independent copies. Private-menu

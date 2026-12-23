@@ -25,6 +25,12 @@ existing scaffold. Documentation is not an instruction to implement a roadmap.
 
 ## Where to start
 
+**For Cursor:** attach the [planning prompt](../CURSOR_RULES.md#copy-into-cursor-for-a-planning-review)
+and name one [ledger task](workflows/roadmap.md#execution-ledger). Check
+[open gates](../PENDING_REQUIREMENTS.md#execution-readiness-audit) before
+assigning work. The [forecast](workflows/product-plan.md#delivery-forecast)
+is a capacity model, not a commitment or implementation instruction.
+
 | Reader                      | Suggested reading order                                                                                                                                                  |
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Everyone                    | This page, [product requirements](product.md), [architecture](architecture/README.md), [roadmap](workflows/roadmap.md)                                                   |
@@ -36,6 +42,9 @@ existing scaffold. Documentation is not an instruction to implement a roadmap.
 
 ## Documentation map
 
+- [Competitive analysis](research/COMPETITIVE_ANALYSIS.md) and
+  [feature comparison matrix](research/FEATURE_COMPARISON_MATRIX.md):
+  public evidence, research limitations and proposed discovery priorities.
 - [Product requirements](product.md): users, restaurant workflows, scope, and
   future capabilities.
 - [Architecture](architecture/README.md): system boundaries, stack, monorepo,
@@ -63,6 +72,11 @@ existing scaffold. Documentation is not an instruction to implement a roadmap.
 - [Contributor workflow](workflows/README.md), [onboarding](workflows/onboarding.md),
   [roadmap](workflows/roadmap.md), [restaurant workflows](workflows/restaurant-operations.md),
   and [testing](workflows/testing.md).
+
+The existing guides also cover development setup, API standards, security,
+deployment, future extensibility, and technical-debt decisions. Use the
+architecture extension review and [pending checklist](../PENDING_REQUIREMENTS.md)
+rather than creating duplicate documents for the same topics.
 
 ## How to interpret these documents
 

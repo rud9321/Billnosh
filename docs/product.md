@@ -53,11 +53,17 @@ not include attendance, shifts, leave, or payroll at this time.
 The [product and implementation plan](workflows/product-plan.md) records the
 confirmed organization/outlet hierarchy, menu inheritance/sharing, POS device
 and speed requirements, tax/coupon behavior, invoice/KOT correction rules,
-inventory-to-KOT integration, provisional effort bands, and open blockers.
+invoice-to-inventory integration, provisional effort bands, and open blockers.
 The [restaurant capability baseline](workflows/capability-baseline.md) maps
 planned features and unresolved operational details to delivery stages.
 
 ## Functional requirements
+
+The [policy handoff](workflows/product-plan.md#commercial-financial-and-compliance-policies)
+distinguishes three confirmed requirements from their open implementation
+details: superadmin pricing with custom subscriptions and trials (D41),
+reference-based restaurant credit, refunds, discounts and waivers (D42),
+and superadmin-managed GST, invoicing and statutory fields (D43).
 
 | Area                       | Intended capabilities                                                                                                                                                                                                                              |
 | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -73,7 +79,7 @@ planned features and unresolved operational details to delivery stages.
 | Takeaway                   | Customer and pickup details, preparation and payment status, and handover.                                                                                                                                                                         |
 | Payments                   | Cash, card, UPI, online gateways, split/partial payments, and refunds; keep integrations separate from billing.                                                                                                                                    |
 | Integrations               | Isolated adapters for Zomato, Swiggy, and other food portals where permitted; provider-specific menu mapping/publishing, incoming-order normalization, status sync, failure handling, and reconciliation. Provider access and agreements are not assumed. |
-| Inventory and purchasing   | Recipe-linked consumption at confirmed/fired KOT, ingredients, suppliers, purchasing/receiving, outlet and central-kitchen transfers, wastage, expiry/batches, forecasting, costing, and reports. Full inventory is planned later; it is not implemented. |
+| Inventory and purchasing   | Recipe-linked consumption at invoice finalization, ingredients, suppliers, purchasing/receiving, outlet and central-kitchen transfers, wastage, expiry/batches, forecasting, costing, and reports. Full discussed inventory is a pilot target; it is not implemented. |
 | Invoicing and accounting   | Restaurant POS bills plus a separately phased broader invoicing/accounting area for sales and purchase documents, returns/notes, balances, and reconciliation. Statutory and accounting scope needs qualified review. |
 | Reports                    | Daily, outlet and business sales, payments, tax, product performance, order source, employee performance, and business performance.                                                                                                                |
 | Data migration             | Planned CSV imports for outlets, employees, and menus; historical external invoices as read-only history included in reports. Formats, validation, and reconciliation require approval. |
@@ -81,14 +87,13 @@ planned features and unresolved operational details to delivery stages.
 
 ## Future expansion
 
-Full inventory and purchasing are part of the target product, but are staged
-after core restaurant workflows. Inventory consumption is triggered when
-order items are confirmed/fired to KOT, not when a bill is paid or reprinted.
-See the [product plan](workflows/product-plan.md) for movement, cancellation,
-wastage, procurement, and multi-outlet requirements. Tauri desktop, SQLite
-offline operations and printing, and full cashier POS on phones are later-stage
-targets. The initial POS prioritizes desktop/touch terminals and tablets, with
-mobile-friendly owner/staff views.
+The pilot targets full discussed inventory and purchasing, printing, full
+cashier POS on phones, and offline core POS for menus, orders, KOTs, invoices,
+cash, and printing. Recipe consumption is triggered at invoice finalization,
+even if unpaid, not by KOT dispatch, payment, or reprinting. The implementation
+sequence, offline inventory behavior, supported hardware, and phone delivery
+approach remain open. See the [product plan](workflows/product-plan.md) for
+movement, cancellation, wastage, procurement, and multi-outlet requirements.
 
 ## Important workflow boundaries
 
@@ -107,6 +112,6 @@ frontend. See [database](database/README.md),
 
 Open-source first with license review; tenant isolation; financial integrity;
 auditable important actions; accessible, responsive UI; fast and touch-friendly
-POS; readable KDS; automated tests; safe retries; future offline readiness;
+POS; readable KDS; safe retries; pilot offline readiness;
 and independent frontend/backend development. Availability, performance,
 retention, privacy, localization, and compliance targets remain to be agreed.

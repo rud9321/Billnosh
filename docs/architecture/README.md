@@ -14,7 +14,7 @@ Compose provides PostgreSQL, Valkey, Mailpit, and optional observability.
 ## Target system
 
 ```text
- Staff / owner browser     Customer browser (QR)     Future desktop / mobile
+ Staff / owner browser     Customer browser (QR)     Planned desktop / mobile
           \                       |                         /
            +--------------- https://app.example -----------+
                                   |
@@ -38,8 +38,9 @@ Compose provides PostgreSQL, Valkey, Mailpit, and optional observability.
   outlet is only UI context.
 - **Real-time:** WebSockets notify authorized clients; the database is the
   record. Reconnecting clients re-fetch state.
-- **Future clients:** Tauri (static export of client components) and React
-  Native use the same API. Offline work needs its own sync design.
+- **Future clients:** Tauri and React Native are candidates, not selected
+  runtimes. Reuse the authorized API and Rust-owned rules; approve local
+  execution, device coverage and synchronization before choosing delivery.
 
 ## Repository map
 
@@ -86,5 +87,21 @@ Prefer open-source dependencies and review each license before adoption.
 6. API and schema changes are reviewed and kept compatible once clients rely on them.
 7. Keep organization menus, outlet overrides, and provider-channel mappings
    distinct; the Billnosh catalog remains the source of truth.
-8. Link inventory consumption to confirmed KOT items through idempotent
-   events; financial payment state is not an inventory trigger.
+8. Link inventory consumption to invoice finalization through idempotent
+   events, even for an unpaid invoice; KOT dispatch and payment are not
+   separate deduction triggers.
+
+## Extension and technical-debt review
+
+Before each approved module, record its tenant/outlet boundaries, contract
+compatibility, historical data, failure and recovery behavior, operational
+risks, and unresolved dependencies. Add adapters or extension points only
+when a concrete integration or approved need justifies them. Track outstanding
+decisions and risks in the [pending checklist](../../PENDING_REQUIREMENTS.md)
+and update the [decision register](decisions.md) for approved changes.
+
+Multiple brands or departments, subscription entitlements, and tenant-specific
+branding require product and authorization decisions; they are not established
+as schema or extra tenancy levels. The current business-as-tenant model remains
+in force until explicitly revised. No service extraction, plugin platform, or
+feature-flag infrastructure is implied.

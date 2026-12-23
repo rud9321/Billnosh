@@ -28,7 +28,8 @@ placeholder passwords in `.env.example` must be replaced. See also the root
   or business never implies another.
 - Platform superadmin access is a separate, persistent, cross-tenant
   read/write role (D23). All access and changes must be attributable and
-  audited. This is not an organization/outlet role and is not time-limited.
+  audited. MFA is required; enrollment and recovery need design. This is not
+  an organization/outlet role and is not time-limited.
 - An authorized platform admin provisions the organization and initial owner.
   The selected bootstrap is temporary credentials that the owner must replace
   at first sign-in. Credentials must be random, single-use, short-lived, and
@@ -49,13 +50,21 @@ and the permission areas that still need approval.
 
 ## Authentication (D10, D22)
 
+Billnosh uses Rust-owned server sessions, not Better Auth or a browser-held
+JWT as the primary sign-in mechanism. This is the planned design, not a
+working login. A01 owns sign-in and session lifecycle, A04 enforces
+superadmin MFA (D40), A05 delivers recovery messages, A06 handles mandatory
+owner credential replacement and E01-E04 enforce scoped authorization.
+Offline device access (L01) needs a separate expiry, lock and reconciliation
+policy; an online cookie alone is not offline authorization.
+
 | Element   | Decision                                                                                        |
 | --------- | ----------------------------------------------------------------------------------------------- |
 | Owner     | Rust (`billnosh-auth`); no TypeScript auth framework.                                           |
 | Passwords | Argon2id (`argon2` crate).                                                                      |
 | Sessions  | Opaque random token; only its hash is stored in PostgreSQL; optional Valkey cache.              |
 | Transport | HttpOnly, Secure, SameSite cookie on the single origin (D9).                                    |
-| Open      | Session lifetime and rotation, MFA, recovery, temporary credential delivery/expiry, CSRF token strategy, brute-force and rate limits. |
+| Open      | Session lifetime and rotation, MFA enrollment/recovery and scope beyond superadmins, temporary credential delivery/expiry, CSRF token strategy, brute-force and rate limits. |
 
 ## High-risk areas
 
@@ -64,9 +73,9 @@ and the permission areas that still need approval.
 - **Issued documents:** Do not silently overwrite finalized invoices or
   dispatched KOTs. Use correction/void records for invoices and amendments for
   dispatched KOT changes. Attribute sensitive actions to the individual user.
-- **Inventory:** Recipe consumption is recorded once on order items confirmed
-  or fired to KOT. Reversals and wastage are explicit stock movements; payment
-  settlement and reprints never trigger a second deduction.
+- **Inventory:** Recipe consumption is recorded once on invoice finalization,
+  even when unpaid. KOT dispatch, payment and reprints do not trigger another
+  deduction. Explicit stock corrections and wastage rules remain to be agreed.
 - **Menu sharing:** Public/shareable means the owner opted into organization
   template copying. It does not expose private organization data or grant
   access to the source organization. Imports are independent copies.
@@ -96,4 +105,5 @@ Valkey authentication, MFA for privileged accounts, dependency updates,
 tested encrypted backups, monitoring and alerting, protected audit logs,
 incident response, and qualified review of Indian/GST and privacy obligations.
 Define platform-superadmin reason capture and alerting before production. See
-[testing](../workflows/testing.md) for required isolation and financial tests.
+[testing](../workflows/testing.md) for isolation and financial assurance
+expectations. New cases and files remain deferred; report coverage gaps.

@@ -12,8 +12,9 @@
    decision register, and discipline-specific guide.
 2. Inspect the actual repository and current task before making assumptions.
    The existence of a directory or dependency is not proof of a feature.
-3. Identify the approved stage and exact task. Ask for clarification when
-   product, security, tax, scope, or architecture decisions are unresolved.
+3. Identify the authorized scope and task IDs. Apply
+   [D44](../architecture/decisions.md#decision-authority): resolve routine
+   details independently and isolate work awaiting a material owner decision.
 4. Do not implement future modules without explicit stage approval. The
    product plan and roadmap describe intended capabilities, not implemented
    behavior or authorization to begin development.

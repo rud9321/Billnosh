@@ -6,6 +6,12 @@ rather than duplicating them in this file.
 
 ## Authoritative product documents
 
+For AI handoff start with the [Cursor planning prompt](CURSOR_RULES.md#copy-into-cursor-for-a-planning-review),
+then use the [task ledger](docs/workflows/roadmap.md#execution-ledger),
+[readiness audit](PENDING_REQUIREMENTS.md#execution-readiness-audit) and
+[delivery forecast](docs/workflows/product-plan.md#delivery-forecast).
+The ledger proposes implementation order; only an explicit approval opens a task.
+
 - [Project master specification](PROJECT_MASTER_SPEC.md): product summary,
   non-negotiable architecture rules, current foundation, and delivery gates.
 - [Product requirements](docs/product.md): product vision, scope, and major
@@ -21,9 +27,10 @@ rather than duplicating them in this file.
 
 Treat the linked documents as the source of truth for approved requirements.
 Follow the roadmap sequence and do not begin a stage or feature without the
-user's instruction and required approval. Do not turn planned or open items
-into implementation assumptions. If documents conflict or a requirement is
-unclear, pause and ask for clarification before implementing.
+user's instruction and required approval. Apply
+[D44](docs/architecture/decisions.md#decision-authority) to open details:
+resolve routine choices independently, preserve confirmed decisions and
+hold only work dependent on a material owner decision.
 
 Update the relevant canonical document when the user approves a requirement
 change; do not maintain a second copy of the same requirement here.

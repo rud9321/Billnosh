@@ -12,8 +12,10 @@ Billnosh is a multi-tenant restaurant operations and POS SaaS. A **business**
 overrides, floors, tables, staff, orders, kitchen, billing, and reports. A
 user may belong to several businesses with separate roles in each. The first
 market is India with GST, designed so tax rules and jurisdictions can change.
-The initial deployment is central cloud SaaS; offline-capable desktop clients
-and mobile apps come later. See [product requirements](docs/product.md).
+The pilot targets central cloud SaaS with offline-capable core POS, full
+cashier functionality on phones, and desktop, POS terminal, and tablet
+support. Device-specific implementation and offline guarantees remain to be
+defined. See [product requirements](docs/product.md).
 The [product and implementation plan](docs/workflows/product-plan.md) records
 the agreed organization/outlet hierarchy, employee scope, menu sharing and
 channel strategy, POS speed/device requirements, tax/discount/coupon policies,
@@ -42,8 +44,9 @@ decisions. Billnosh will use its own implementation and design.
    private-menu permissions are not yet approved.
 10. Billnosh is the catalog source of truth for future delivery integrations.
     Provider-specific fields and external edits are reviewed through adapters.
-11. Recipe consumption is tied to confirmed/fired KOT items, once and
-    idempotently; invoice payment and reprints do not deduct inventory.
+11. Recipe consumption is tied to invoice finalization, even if unpaid, once
+    and idempotently; KOT dispatch, payment and reprints are not separate
+    deduction triggers. Correction and wastage handling remains open.
 
 ## Current foundation
 
@@ -59,7 +62,10 @@ decisions. Billnosh will use its own implementation and design.
 
 Development follows the planned [Stage 0–13 roadmap](docs/workflows/roadmap.md).
 For every module: finalize requirements, wireframes and UI approval, agree
-data and API contracts, implement, test (including tenant isolation and
-financial cases), demonstrate, document, and obtain review before moving on.
+data and API contracts, implement, validate tenant isolation and financial
+behavior as applicable with permitted checks, demonstrate, document, and
+obtain review before moving on. Unit-test development is deferred; do not
+create test cases or test files unless explicitly requested. Report coverage
+and verification limitations.
 Decisions and open questions are tracked in the
 [decision register](docs/architecture/decisions.md).

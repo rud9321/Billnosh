@@ -40,7 +40,7 @@ Outlet   -> catalog overrides, floors, tables, seats, QR tokens, kitchen station
 Outlet   -> orders -> items / modifiers / events
 Order    -> kitchen tickets -> ticket items
 Order    -> bills -> bill items; payments -> transactions; refunds
-Confirmed KOT item -> recipe consumption -> append-only stock movements
+Finalized invoice line -> recipe consumption -> append-only stock movements
 Business -> inventory locations (outlets / central kitchens) -> transfers
 ```
 
@@ -91,10 +91,10 @@ quantity/availability, and order-line quantity as distinct concepts.
 - Payment operations use idempotency keys and transactions.
 - GST/invoice rules require qualified review before implementation.
 - Inventory uses an append-only stock-movement ledger with compensating
-  entries, not silent historical edits. Recipe consumption is tied to
-  confirmed/fired KOT items and is idempotent; cancellations use reversal or
-  wastage movements depending on preparation state. Payment/reprint is not an
-  inventory trigger.
+  entries, not silent historical edits. Recipe consumption is tied to invoice
+  finalization, even when unpaid, and is idempotent. KOT dispatch, payment,
+  and reprinting are not separate deduction triggers. Cancellation, wastage,
+  void, refund, and correction treatment remains open.
 - Organization menu updates propagate to inherited outlet items; local
   products and explicit overrides are preserved. Cross-organization
   shareable-menu imports create independent copies. Private-menu access is

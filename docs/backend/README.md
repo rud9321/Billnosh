@@ -33,7 +33,7 @@ and `cargo test`. `Cargo.lock` is committed.
 | Crate           | Responsibility                                                              |
 | --------------- | --------------------------------------------------------------------------- |
 | `core`          | Shared primitives (IDs, money, time, pagination). No business rules.        |
-| `db`            | Connection pool, tenant-scoped transactions, outbox and job-table plumbing. |
+| `db`            | Connection pool, tenant-scoped transactions and job-table plumbing; outbox only if approved. |
 | `audit`         | Append-only audit log of important actions.                                 |
 | `auth`          | Credentials, sessions, password hashing.                                    |
 | `tenancy`       | Platform-provisioned businesses, outlets, memberships, and resolved tenant context. |
@@ -53,7 +53,7 @@ and `cargo test`. `Cargo.lock` is committed.
 
 Future crates (`inventory`, and as scope requires `purchasing`/`suppliers`) are
 planned for Stage 11. Do not create empty crates before their approved module
-work. The order/KOT event contract must be designed earlier so recipe
+work. The invoice-finalization event contract must be designed earlier so recipe
 consumption can be integrated without reversing crate dependencies.
 
 ### Dependency direction
@@ -68,7 +68,7 @@ plan boundaries before code needs them.
 4. employees, subscriptions, catalog, dining, customers
 5. orders
 6. kitchen, billing
-7. inventory (future; consumes catalog/order/kitchen events without a reverse
+7. inventory (future; consumes catalog and finalized-invoice events without a reverse
    dependency)
 8. payments, integrations, notifications
 9. reports (read-only, may read any earlier layer)
@@ -76,8 +76,10 @@ apps/api and apps/worker compose all of the above.
 ```
 
 When a lower layer must react to a higher one (for example, kitchen status
-updating an order), publish a domain event through the outbox instead of
-adding a reverse dependency.
+updating an order), coordinate through application composition or an agreed
+domain event instead of adding a reverse dependency. A transactional outbox
+is proposed, not selected; durable delivery and retry semantics must be
+agreed before consumers rely on them.
 
 ## Layering inside a crate
 
@@ -105,10 +107,10 @@ case, and map the result to the OpenAPI contract.
 - Keep channel-specific fields and external IDs in integration mappings.
   Billnosh remains the catalog source of truth; channel edits require review
   before adoption.
-- Inventory consumption is triggered once when order items are
-  confirmed/fired to KOT. Use idempotent event handling and compensating
-  stock-movement records for cancellation/wastage; bill payment and reprints
-  never trigger another deduction.
+- Inventory consumption is triggered once at invoice finalization, even when
+  unpaid. Use idempotent event handling; KOT dispatch, payment, and reprints
+  never trigger another deduction. Define cancellation, wastage, void, refund,
+  and correction treatment before implementation.
 - Finalized invoices are corrected/voided through explicit audited records;
   dispatched KOT changes are amendments rather than silent mutation.
 - Make payment and external operations idempotent and reconcilable.

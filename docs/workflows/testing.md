@@ -8,7 +8,11 @@
 
 Test runners are configured but no product tests exist yet:
 Do not create test cases or test files until the user explicitly requests them.
-The coverage areas below are future guidance, not authorization to add tests.
+Skip unit-test development for now. The coverage areas below are future
+guidance, not authorization to add or modify tests.
+Use relevant existing non-unit checks and manual verification where
+appropriate; report what was verified and any remaining risk. Do not treat
+manual verification or an empty suite as equivalent to automated coverage.
 
 | Layer      | Tool                                       | Location / command                                                                   |
 | ---------- | ------------------------------------------ | ------------------------------------------------------------------------------------ |
@@ -36,7 +40,7 @@ A passing empty suite is not evidence of coverage.
 
 Use only synthetic data in tests and fixtures.
 
-## Mandatory high-risk cases
+## Future high-risk coverage
 
 1. Tenant and outlet isolation: ID substitution, unassigned outlets, users in
    several businesses, reports, exports, jobs, WebSocket subscriptions, role
@@ -49,8 +53,8 @@ Use only synthetic data in tests and fixtures.
    payments, including cancellation and partial fulfillment.
 5. QR tokens: scope, expiry/rotation, table transfer, abuse.
 6. Integrations: provider failure, delayed or duplicate webhooks, retries.
-7. Inventory: duplicate KOT events, recipe-version changes, variant/add-on
-   quantities, cancellation before/after preparation, wastage, transfers,
+7. Inventory: duplicate invoice-finalization events, recipe-version changes,
+   variant/add-on quantities, approved cancellation and wastage rules, transfers,
    count adjustments, unit conversions, expiry/batches, and reconciliation
    with POS sales.
 8. Menu inheritance and publishing: organization changes update inherited
@@ -60,6 +64,6 @@ Use only synthetic data in tests and fixtures.
 9. POS usability: shortcodes do not collide or resolve to disabled/wrong
    outlet items; quantity/variant/add-on flows work with keyboard, touch,
    terminal, and tablet layouts.
-10. Future offline: conflicts, duplicate operations, sync and reconciliation.
+10. Offline: conflicts, duplicate operations, sync and reconciliation.
 
 When the user requests tests, consider focused regression coverage for defects.

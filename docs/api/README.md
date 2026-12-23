@@ -36,10 +36,10 @@ Rust handlers + utoipa / utoipa-axum annotations
   -> typed client (openapi-fetch) used by apps/web, later desktop/mobile
 ```
 
-- The export step will be a small binary or test in `apps/api` that
-  serializes the Utoipa `OpenApi` document; it is added with the first route.
-- `packages/api-client` gets its `package.json` (with `openapi-fetch`) at the
-  same time.
+- F04 supplies the first annotated route. F05 adds a standalone exporter
+  in `apps/api` that serializes the Utoipa `OpenApi` document without a
+  listener, and packages the typed client in `packages/api-client` with
+  `openapi-fetch` subject to dependency review.
 - CI will regenerate both files and fail if the committed copies differ.
 - Frontend Zod schemas are for form UX only; Rust always validates.
 
@@ -47,7 +47,7 @@ Rust handlers + utoipa / utoipa-axum annotations
 
 Before adding an endpoint, agree: purpose, actor, business/outlet scope,
 request/response, validation, authorization, errors, transaction and
-idempotency needs, audit entries, compatibility, and tests.
+idempotency needs, audit entries, compatibility, and permitted verification.
 
 ## Planned product contract boundaries
 
@@ -65,9 +65,10 @@ These are planning constraints, not endpoint specifications:
   channel field mappings belong to integration contracts. External edits
   should be returned as differences for review, not silently written into the
   canonical catalog.
-- POS operations that confirm/fire KOT items must result in one
-  idempotent inventory-consumption event when inventory is introduced. Payment,
-  bill printing, and reprinting must not trigger inventory consumption.
+- Finalizing an invoice must trigger recipe consumption once when inventory
+  is introduced, even if the invoice is unpaid. KOT dispatch, payment, and
+  reprinting must not trigger a separate deduction. Event and recovery
+  contracts still require approval.
 - Finalized invoice changes use explicit correction/void records; dispatched
   KOT changes use amendments. API commands must preserve actor, reason where
   required, and audit history.

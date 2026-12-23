@@ -68,7 +68,7 @@ approved.
 | Outlet | Cashier/biller | POS orders, permitted bills, and payment acceptance. |
 | Outlet | Waiter/captain | Assigned tables/orders and KOT submission; billing actions only if granted. |
 | Outlet | Kitchen manager/staff | Assigned stations, tickets, and preparation-state changes. |
-| Outlet | Inventory/purchasing | Later-stage receiving, stock, purchase, and transfer operations. |
+| Outlet | Inventory/purchasing | Planned receiving, stock, purchase, and transfer operations; full discussed inventory is a pilot target. |
 
 Candidate roles should be least-privilege defaults. A title never grants
 permission by itself; the effective grants come from assignments and policy.
@@ -101,6 +101,12 @@ changes.
 
 ## Menu, tax, document, and discount policy boundaries
 
+- Distinguish platform superadmin pricing and compliance-field management
+  (D41/D43) from organization tax choices and outlet menu pricing. Audit
+  changes; do not infer platform grants from an organization role.
+- For D42 specify separate authority for credit, later collection, refund,
+  discount and waiver actions. A cashier title alone confers none of them.
+
 - Organization menus can be assigned to all or selected outlets. Inherited
   items receive organization updates; local outlet items and explicit overrides
   are preserved.
@@ -118,9 +124,9 @@ changes.
   stricter, never more permissive. Organization coupons can target all or
   selected outlets; coupon channel scope and stacking are open.
 
-## Required authorization tests
+## Authorization review
 
-Before any permission-sensitive module is accepted, test multi-business users,
+Before any permission-sensitive module is accepted, review evidence for multi-business users,
 multiple roles, additive grants, organization-policy denial, unassigned outlet
 access, role revocation, source/target isolation during menu copy, private-menu
 default denial, reports/exports, worker jobs, WebSockets, and platform

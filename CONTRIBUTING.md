@@ -7,8 +7,9 @@ This guide applies to people and AI agents. Start with the
 ## Ground rules
 
 1. Work only on an approved stage and module from the
-   [roadmap](docs/workflows/roadmap.md). Ask when scope, security, tax, or
-   architecture is unclear; record decisions in the
+   [roadmap](docs/workflows/roadmap.md). Apply
+   [D44](docs/architecture/decisions.md#decision-authority) to distinguish
+   routine choices from material owner decisions; record decisions in the
    [decision register](docs/architecture/decisions.md).
 2. Rust owns business rules, authorization, money, and order state. The
    frontend owns presentation and interaction. Never connect the frontend to

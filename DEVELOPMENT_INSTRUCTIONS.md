@@ -24,16 +24,21 @@
 - Do not add dependencies, architecture, libraries, or abstractions unless
   required by approved requirements.
 - Do not duplicate existing functionality.
+- Skip unit-test development for now; do not add or modify unit tests unless
+  the user explicitly requests them.
 - Do not create test cases or test files until the user explicitly requests
-  them. Existing checks may be run when useful, without adding test artifacts.
+  them. Use relevant existing non-unit checks and manual verification when
+  useful, without adding test artifacts. Report verification limitations.
 
 ## 4. Control scope
 
 - Implement only the requested scope.
-- If a requirement is unclear or incomplete, ask for clarification before
-  implementation.
+- Apply [D44 decision authority](docs/architecture/decisions.md#decision-authority).
+  Resolve routine product, architecture and implementation choices independently.
+  A technical review or an open checklist item is not automatically an owner gate.
 - Explain why a technical dependency is necessary before introducing it.
-- Do not make independent product decisions.
+- Record material trade-offs as **Approval required** and follow the D44
+  procedure. Continue independent authorized work while a decision is pending.
 
 ## 5. Development approach
 
@@ -60,8 +65,8 @@ For each implementation instruction:
 ## 7. Development communication
 
 - Before implementation, briefly state what you understood.
-- If the request is clear, proceed; if clarification is necessary, ask only
-  the relevant question.
+- Ask for owner approval only when required under D44, with a recommendation,
+  alternatives, comparative impact and the consequence of delay.
 - After implementation, provide a short summary of completed work and
   validation.
 
