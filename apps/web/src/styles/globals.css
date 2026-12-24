@@ -1,1 +1,74 @@
 @import "tailwindcss";
+
+/*
+ * Design tokens (F03). Brand: navy #002150, orange #F86800.
+ * Contrast notes (WCAG 2.2 AA): white on navy 16:1; navy on orange 5.2:1.
+ * White on orange is only 3:1, so orange surfaces always carry navy text and
+ * orange is never used for body text on white. Input borders use --color-input
+ * (4.8:1) to meet the 3:1 non-text contrast rule.
+ */
+@theme {
+  --font-sans:
+    var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Noto Sans Devanagari", "Helvetica Neue", Arial, sans-serif;
+
+  --color-background: #ffffff;
+  --color-foreground: #101828;
+  --color-muted: #f2f4f7;
+  --color-muted-foreground: #475467;
+  --color-border: #d0d5dd;
+  --color-input: #667085;
+  --color-ring: #002150;
+
+  --color-primary: #002150;
+  --color-primary-hover: #0a3070;
+  --color-primary-foreground: #ffffff;
+  --color-highlight: #f86800;
+  --color-highlight-hover: #ff7a1f;
+  --color-highlight-foreground: #002150;
+
+  --color-destructive: #b42318;
+  --color-destructive-hover: #912018;
+  --color-destructive-foreground: #ffffff;
+  --color-destructive-soft: #fef3f2;
+  --color-success: #067647;
+  --color-success-soft: #ecfdf3;
+  --color-warning: #93370d;
+  --color-warning-soft: #fffaeb;
+  --color-info: #175cd3;
+  --color-info-soft: #eff8ff;
+
+  --radius-control: 0.5rem;
+  --radius-panel: 0.75rem;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* One visible focus style for every keyboard-focusable element. */
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

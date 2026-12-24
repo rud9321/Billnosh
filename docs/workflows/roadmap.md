@@ -317,6 +317,10 @@ Entry: approved foundation scope; no business data or screens.
 | F04 | b | 4 | R3/18 D9/11 API health: compose F01/F02, map approved liveness/readiness and errors, expose same-origin local routing. | Health distinguishes unavailable required dependencies from a live process; web still starts alone. |
 | F05 | c | 5 | R3/18 D11/15 Contract: export without listener, reuse `scripts/generate-api`, package typed fetch and extend CI across both path filters. | OpenAPI and schema regenerate deterministically; drift blocks merge, no manual response types. |
 
+| ID | Date | Status | Approval reference | Evidence or blocker | Reviewer |
+|---|---|---|---|---|---|
+| F03 | 2026-12-24 | Implemented | Owner approved F03 after planning review (navy #002150, orange #F86800, English en-IN), 24 December 2026 | Tokens in `globals.css`; `components/ui`, `components/forms/field.tsx`, `components/common`; `lib/utils/format.ts`; Inter via `next/font`, `lang="en-IN"`. Lint, typecheck and `build:web` pass. Manual in browser on a temporary page (removed): accessible names, hint/error wiring, `aria-invalid`, loading `aria-busy`, 44px controls, 2px focus ring, `₹50,00,000.00` from a string, IST date conversion. Contrast computed for all token pairs (WCAG 2.2 AA). Not verified: real keyboard Tab traversal (tool limitation), screen readers, phone/tablet viewports. No automated tests per policy. | Pending |
+
 ### A | Stage 1 | Provision an accountable owner (P0)
 
 | ID | Wave | PD | Requirement; purpose and technical work | Deliverable and completion |
