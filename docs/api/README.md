@@ -7,7 +7,8 @@
 ## Current state
 
 No HTTP endpoint, WebSocket, OpenAPI document, or generated client exists.
-`apps/api` is a placeholder binary. `packages/api-client` is an empty
+`apps/api` boots an Axum listener with request IDs and graceful shutdown
+(F01) but mounts no routes. `packages/api-client` is an empty
 directory. `pnpm generate:api` works but exits with an explanatory error until
 `packages/api-client/openapi.json` exists.
 

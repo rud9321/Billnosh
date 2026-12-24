@@ -6,8 +6,9 @@ Billnosh. Read this page before choosing a task or changing the project.
 ## Status and scope
 
 **Current state: project foundation only.** The web app has an intentionally
-empty root page and empty route-group folders. Rust API and worker binaries
-are placeholders that exit without serving requests. Local Compose provides
+empty root page and empty route-group folders. The Rust API boots with
+validated configuration, request IDs and graceful shutdown but has no routes;
+the worker is a placeholder that exits. Local Compose provides
 PostgreSQL 18, Valkey 9, Mailpit, and an opt-in observability profile. Tooling
 for formatting, linting, unit and end-to-end tests, license checks, and CI is
 configured, but no database schema, endpoints, authentication, business logic,

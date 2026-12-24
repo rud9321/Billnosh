@@ -241,8 +241,8 @@ optional behavior within a row. No row grants permission.
 
 ### Current handoff
 
-As of 23 December 2026, **no ledger task has started**. F01 is the first
-planning review. F01-F03 have no earlier implementation dependencies, but
+As of 24 December 2026, F01 is implemented and awaiting review; no other
+ledger task has started. F01-F03 have no earlier implementation dependencies, but
 each needs its own approved inputs. F04 waits for wave a, F05 for F04.
 Do not assign a whole epic from a single task approval.
 
@@ -316,6 +316,10 @@ Entry: approved foundation scope; no business data or screens.
 | F03 | a | 5 | R3 D15/16 Web: extend existing layout, styles and `cn` with approved tokens, focus, input, error and locale primitives. | Reusable accessible controls and formatting, no business page or duplicate shared package. |
 | F04 | b | 4 | R3/18 D9/11 API health: compose F01/F02, map approved liveness/readiness and errors, expose same-origin local routing. | Health distinguishes unavailable required dependencies from a live process; web still starts alone. |
 | F05 | c | 5 | R3/18 D11/15 Contract: export without listener, reuse `scripts/generate-api`, package typed fetch and extend CI across both path filters. | OpenAPI and schema regenerate deterministically; drift blocks merge, no manual response types. |
+
+| ID | Date | Status | Approval reference | Evidence or blocker | Reviewer |
+|---|---|---|---|---|---|
+| F01 | 2026-12-24 | Implemented | Owner authorized F01 implementation after planning review, 24 December 2026 | `apps/api` config, middleware, `lib.rs`, `main.rs`; `pnpm dev:api`. fmt and Clippy clean. Manual: invalid variables exit 2 without echoing values; `x-request-id` generated (UUIDv7) or preserved; JSON request logs omit query strings; SIGTERM drains and forces close after grace. No automated tests per policy. | Pending |
 
 ### A | Stage 1 | Provision an accountable owner (P0)
 

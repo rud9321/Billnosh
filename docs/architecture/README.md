@@ -7,7 +7,8 @@
 ## Status
 
 **Current:** a validated scaffold, not a running system. The web root is
-empty, the Rust binaries exit immediately, domain crates are empty, and there
+empty, the API binary listens without routes (F01), the worker exits
+immediately, domain crates are empty, and there
 is no schema, API route, business logic, or security enforcement. Local
 Compose provides PostgreSQL, Valkey, Mailpit, and optional observability.
 

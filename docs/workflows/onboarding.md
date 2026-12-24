@@ -38,7 +38,8 @@ http://localhost:3001. Mailpit's inbox is at http://localhost:8025.
 
 | Command                                            | What it does today                                                                                                         |
 | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `pnpm dev`                                         | Starts the web dev server. No API runs yet.                                                                                |
+| `pnpm dev`                                         | Starts the web dev server only.                                                                                            |
+| `pnpm dev:api`                                     | Starts the Rust API on `BILLNOSH_API_ADDR` (default `127.0.0.1:8080`). No routes yet: every path returns 404.              |
 | `pnpm lint:web` / `typecheck:web` / `test:web`     | ESLint, TypeScript, Vitest (passes with no tests).                                                                         |
 | `pnpm build:web`                                   | Production build of the web app.                                                                                           |
 | `pnpm lint:rust`                                   | `cargo fmt --check` + Clippy with warnings denied.                                                                         |
@@ -56,6 +57,12 @@ Use `pnpm --filter @billnosh/web <script>` to run a single package's script.
 
 - Compose reads `.env` for its own variables; it does not export them to your
   shell. Set `DATABASE_URL` yourself for SQLx.
+- The API reads `BILLNOSH_API_ADDR`, `BILLNOSH_LOG_FORMAT` (`json`/`pretty`),
+  `BILLNOSH_SHUTDOWN_GRACE_SECS` (1-300) and `RUST_LOG` from your shell; it
+  does not load `.env`. An invalid value exits with code 2 and names the
+  variable without printing its value. Every response carries `x-request-id`
+  (a supplied header is kept, otherwise a UUIDv7). SIGINT/SIGTERM stops new
+  connections and drains in-flight requests until the grace period ends.
 - Editors should honor `.editorconfig`; Git normalizes line endings via
   `.gitattributes` (LF, except PowerShell/batch files).
 - CI (`.github/workflows/ci.yml`) runs format, lint, typecheck, tests, and
