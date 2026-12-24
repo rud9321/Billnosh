@@ -317,6 +317,10 @@ Entry: approved foundation scope; no business data or screens.
 | F04 | b | 4 | R3/18 D9/11 API health: compose F01/F02, map approved liveness/readiness and errors, expose same-origin local routing. | Health distinguishes unavailable required dependencies from a live process; web still starts alone. |
 | F05 | c | 5 | R3/18 D11/15 Contract: export without listener, reuse `scripts/generate-api`, package typed fetch and extend CI across both path filters. | OpenAPI and schema regenerate deterministically; drift blocks merge, no manual response types. |
 
+| ID | Date | Status | Approval reference | Evidence or blocker | Reviewer |
+|---|---|---|---|---|---|
+| F02 | 2026-12-24 | Implemented | Owner delegated task choice and asked for branch-only work, 24 December 2026 | `crates/core` (`Id`, `Money`, `Timestamp`), `crates/db` (lazy pool, `ping`, transactions). fmt and Clippy clean. Manual against Compose PostgreSQL 18: ping, transaction, `uuidv7()` value accepted, UUIDv4 rejected, decimal JSON as string; with PostgreSQL stopped ping reports unavailable in the 2 s timeout and recovers without restart; config errors omit the URL. `pnpm db:migrate` not run (SQLx CLI not installed; no migrations by design). No automated tests per policy. | Pending |
+
 ### A | Stage 1 | Provision an accountable owner (P0)
 
 | ID | Wave | PD | Requirement; purpose and technical work | Deliverable and completion |

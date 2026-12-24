@@ -8,7 +8,12 @@
 
 PostgreSQL 18 runs in local Compose with a persistent volume (mounted at
 `/var/lib/postgresql`; PostgreSQL 18 stores data in `18/docker` beneath it)
-and a health check. There is **no business schema, migration, seed, fixture,
+and a health check. `billnosh-db` (F02) provides a lazily connecting SQLx pool
+configured by `DATABASE_URL`, `BILLNOSH_DB_MAX_CONNECTIONS` (1-100, default 10)
+and `BILLNOSH_DB_ACQUIRE_TIMEOUT_SECS` (1-60, default 5), a bounded `ping` and
+transactions that roll back on drop; errors never include the connection
+string. `billnosh-core` provides `Id` (UUIDv7 only), `Money` (exact decimal, JSON
+string) and UTC `Timestamp` helpers. There is **no business schema, migration, seed, fixture,
 tenant policy, or backup automation**. `database/migrations`, `seeds`, and
 `fixtures` are empty. SQLite is a future offline target only.
 
