@@ -17,7 +17,7 @@ agreed decisions, staged delivery, and AI-agent guidance are in the
 | Path                              | Purpose                                                                                       |
 | --------------------------------- | --------------------------------------------------------------------------------------------- |
 | `apps/web`                        | Next.js App Router frontend, organized by route groups and features.                          |
-| `apps/api`                        | Rust/Axum modular-monolith entry point (boots and shuts down; no routes yet).                 |
+| `apps/api`                        | Rust/Axum modular-monolith entry point (health routes only today).                            |
 | `apps/worker`                     | Rust background-job process (placeholder binary today).                                       |
 | `apps/desktop`, `apps/mobile`     | Reserved for future Tauri and React Native/Expo apps.                                         |
 | `crates/*`                        | Rust business domains (`billnosh-<domain>`); see the [backend guide](docs/backend/README.md). |
@@ -58,7 +58,8 @@ pnpm dev
 `docker compose up -d` starts PostgreSQL 18, Valkey 9, and Mailpit (email
 testing UI on http://localhost:8025). Add `--profile observability` to also
 start Prometheus, Loki, and Grafana. `pnpm dev` starts only the empty web app;
-`pnpm dev:api` starts the Rust API, which has no routes yet. The worker is a
+`pnpm dev:api` starts the Rust API (export `DATABASE_URL` first), which serves
+health routes only. The worker is a
 placeholder that exits immediately. Full details are in
 [onboarding](docs/workflows/onboarding.md).
 
@@ -67,7 +68,7 @@ placeholder that exits immediately. Full details are in
 | Command                                               | Purpose                                                                      |
 | ----------------------------------------------------- | ---------------------------------------------------------------------------- |
 | `pnpm dev`                                            | Start the web development server.                                            |
-| `pnpm dev:api`                                        | Start the Rust API (no routes yet); configuration is in `.env.example`.      |
+| `pnpm dev:api`                                        | Start the Rust API (health routes only); configuration is in `.env.example`. |
 | `pnpm build` / `build:web` / `build:rust`             | Build everything, only the web workspace, or only the Rust workspace.        |
 | `pnpm lint` / `lint:web` / `lint:rust`                | ESLint; `cargo fmt --check` and Clippy with warnings denied.                 |
 | `pnpm typecheck` / `typecheck:web` / `typecheck:rust` | TypeScript; `cargo check`.                                                   |

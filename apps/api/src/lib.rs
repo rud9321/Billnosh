@@ -1,9 +1,14 @@
 pub mod config;
+mod errors;
 mod middleware;
+pub mod openapi;
+mod routes;
+mod state;
 
 use std::future::IntoFuture;
 
 use axum::Router;
+use billnosh_db::Database;
 use tokio::net::TcpListener;
 use tokio::sync::watch;
 use tracing_subscriber::EnvFilter;
@@ -22,9 +27,15 @@ pub fn init_tracing(format: LogFormat) {
     }
 }
 
-/// Routes are added from F04 onward; until then every path returns 404.
-pub fn app() -> Router {
-    middleware::apply(Router::new())
+pub fn app(database: Database) -> Router {
+    let (router, _) = openapi::router()
+        .with_state(state::AppState { database })
+        .split_for_parts();
+    middleware::apply(
+        router
+            .fallback(errors::not_found)
+            .method_not_allowed_fallback(errors::method_not_allowed),
+    )
 }
 
 /// Serves until SIGINT/SIGTERM, then stops accepting connections and lets
@@ -32,9 +43,10 @@ pub fn app() -> Router {
 pub async fn serve(config: Config) -> anyhow::Result<()> {
     let listener = TcpListener::bind(config.addr).await?;
     tracing::info!(addr = %listener.local_addr()?, "billnosh api listening");
+    let database = Database::connect_lazy(&config.database);
 
     let (stopping_tx, mut stopping_rx) = watch::channel(false);
-    let server = axum::serve(listener, app())
+    let server = axum::serve(listener, app(database.clone()))
         .with_graceful_shutdown(async move {
             shutdown_signal().await;
             tracing::info!("shutdown requested; draining in-flight requests");
@@ -54,6 +66,9 @@ pub async fn serve(config: Config) -> anyhow::Result<()> {
     tokio::select! {
         result = server => {
             result?;
+            if tokio::time::timeout(grace, database.close()).await.is_err() {
+                tracing::warn!("database pool did not close within the grace period");
+            }
             tracing::info!("billnosh api stopped");
         }
         () = deadline => {

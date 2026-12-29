@@ -54,6 +54,7 @@ This register is not approval to implement a feature.
 | D42 | Restaurant financial policy | 23 December 2026: follow the selected restaurant POS reference for customer credit, refunds, discounts and waivers. Preserve D12, D28, D29, D38 and D40. Unverified limits, permissions, accounting treatment and exception rules are not approved by analogy. |
 | D43 | Configurable compliance fields | 23 December 2026: the platform superadmin creates and manages dynamic fields for GST, invoicing and statutory compliance. Preserve D6, D26-D28 and qualified review. Field configuration does not authorize arbitrary tax formulas or removal of mandatory obligations. |
 | D44 | Decision authority | 23 December 2026: resolve routine product and engineering decisions independently. Only the business owner may finalize material trade-offs. Preserve confirmed decisions, record pending approvals and continue independent authorized work. See [decision authority](#decision-authority). |
+| D45 | API versioning and errors | 29 December 2026 (F04): REST routes live under `/api/v1`. Errors use `{"error":{"code","message"}}` with a stable snake_case code and no internal details; the request ID is in the `x-request-id` header. Health liveness is independent of dependencies; readiness returns 503 when PostgreSQL is unavailable. |
 
 See the [policy handoff](../workflows/product-plan.md#commercial-financial-and-compliance-policies)
 for proposed behavior, implementation owners and evidence limits.
@@ -128,7 +129,7 @@ Resolve and record before the corresponding module starts:
    retention. Requires qualified tax/accounting review.
 5. Order, table, KOT, invoice, and payment state machines; split bills,
    partial settlement, concurrency, retries, and cancellation.
-6. API versioning, error envelope, pagination, concurrency control, rate
+6. API pagination, concurrency control, rate
    limits, uploads, and WebSocket protocol.
 7. QR token lifetime, rotation, seat-level QR scope, table transfers, and
    abuse prevention.

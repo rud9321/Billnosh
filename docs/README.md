@@ -7,11 +7,11 @@ Billnosh. Read this page before choosing a task or changing the project.
 
 **Current state: project foundation only.** The web app has an intentionally
 empty root page and empty route-group folders. The Rust API boots with
-validated configuration, request IDs and graceful shutdown but has no routes;
+validated configuration, request IDs, graceful shutdown and health routes;
 the worker is a placeholder that exits. Local Compose provides
 PostgreSQL 18, Valkey 9, Mailpit, and an opt-in observability profile. Tooling
 for formatting, linting, unit and end-to-end tests, license checks, and CI is
-configured, but no database schema, endpoints, authentication, business logic,
+configured, but no database schema, business endpoints, authentication, business logic,
 production infrastructure, or application screens have been implemented.
 Some dependencies and directories exist for future work; their presence does
 not mean the feature is available.

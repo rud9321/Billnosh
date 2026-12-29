@@ -39,7 +39,7 @@ http://localhost:3001. Mailpit's inbox is at http://localhost:8025.
 | Command                                            | What it does today                                                                                                         |
 | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | `pnpm dev`                                         | Starts the web dev server only.                                                                                            |
-| `pnpm dev:api`                                     | Starts the Rust API on `BILLNOSH_API_ADDR` (default `127.0.0.1:8080`). No routes yet: every path returns 404.              |
+| `pnpm dev:api`                                     | Starts the Rust API on `BILLNOSH_API_ADDR` (default `127.0.0.1:8080`). Needs `DATABASE_URL`; serves health routes only.    |
 | `pnpm lint:web` / `typecheck:web` / `test:web`     | ESLint, TypeScript, Vitest (passes with no tests).                                                                         |
 | `pnpm build:web`                                   | Production build of the web app.                                                                                           |
 | `pnpm lint:rust`                                   | `cargo fmt --check` + Clippy with warnings denied.                                                                         |
@@ -69,6 +69,12 @@ Use `pnpm --filter @billnosh/web <script>` to run a single package's script.
   variable without printing its value. Every response carries `x-request-id`
   (a supplied header is kept, otherwise a UUIDv7). SIGINT/SIGTERM stops new
   connections and drains in-flight requests until the grace period ends.
+  `DATABASE_URL` is required. On macOS or Linux, load `.env` into the shell
+  with `set -a; . ./.env; set +a` before `pnpm dev:api`.
+- Check the API at `/api/v1/health/live` and `/api/v1/health/ready`. During
+  `pnpm dev`, Next.js forwards `/api/*` to `BILLNOSH_API_ORIGIN` (default
+  `http://127.0.0.1:8080`), so `http://localhost:3000/api/v1/health/live`
+  reaches the API. The web app still starts without the API.
 - Editors should honor `.editorconfig`; Git normalizes line endings via
   `.gitattributes` (LF, except PowerShell/batch files).
 - CI (`.github/workflows/ci.yml`) runs format, lint, typecheck, tests, and

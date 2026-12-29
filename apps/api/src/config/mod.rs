@@ -2,6 +2,8 @@ use std::env;
 use std::net::SocketAddr;
 use std::time::Duration;
 
+use billnosh_db::{DbConfig, DbConfigError};
+
 const DEFAULT_ADDR: &str = "127.0.0.1:8080";
 const DEFAULT_SHUTDOWN_GRACE_SECS: u64 = 10;
 const MAX_SHUTDOWN_GRACE_SECS: u64 = 300;
@@ -17,6 +19,7 @@ pub struct Config {
     pub addr: SocketAddr,
     pub log_format: LogFormat,
     pub shutdown_grace: Duration,
+    pub database: DbConfig,
 }
 
 /// Errors name the variable and the expected format but never echo the
@@ -30,6 +33,8 @@ pub enum ConfigError {
         name: &'static str,
         expected: &'static str,
     },
+    #[error(transparent)]
+    Database(#[from] DbConfigError),
 }
 
 impl Config {
@@ -70,6 +75,7 @@ impl Config {
             addr,
             log_format,
             shutdown_grace: Duration::from_secs(shutdown_grace_secs),
+            database: DbConfig::from_env()?,
         })
     }
 }

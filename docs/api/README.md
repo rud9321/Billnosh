@@ -6,9 +6,17 @@
 
 ## Current state
 
-No HTTP endpoint, WebSocket, OpenAPI document, or generated client exists.
-`apps/api` boots an Axum listener with request IDs and graceful shutdown
-(F01) but mounts no routes. `packages/api-client` is an empty
+`apps/api` serves two public, read-only health endpoints (F04):
+
+- `GET /api/v1/health/live`: `200 {"status":"ok"}` while the process runs.
+- `GET /api/v1/health/ready`: `200` when PostgreSQL answers, otherwise `503`
+  within 3 seconds. Body: `{"status":"ok","checks":{"database":"ok"}}`, with
+  `unavailable` in place of `ok` on failure.
+
+Errors use `{"error":{"code":"not_found","message":"Resource not found"}}`;
+the request ID is in the `x-request-id` header. Routes are annotated with
+Utoipa and `billnosh_api::openapi::document()` builds the document in memory.
+No WebSocket, exported OpenAPI file, or generated client exists yet. `packages/api-client` is an empty
 directory. `pnpm generate:api` works but exits with an explanatory error until
 `packages/api-client/openapi.json` exists.
 
@@ -22,9 +30,9 @@ In every environment the browser sees one origin:
 | `/ws`      | Rust API (WebSockets) |
 | everything | Next.js               |
 
-Production uses Caddy. In local development the same layout will be provided
-by a Next.js rewrite or local Caddy config when the first endpoint is built
-(Stage 0 follow-up). The frontend therefore calls relative URLs such as
+Production uses Caddy. In local development a Next.js rewrite forwards
+`/api/*` to `BILLNOSH_API_ORIGIN` (default `http://127.0.0.1:8080`). `/ws`
+routing is added with the first WebSocket. The frontend therefore calls relative URLs such as
 `/api/v1/...` and never needs CORS or cross-site cookies.
 
 ## Contract pipeline (D11)
@@ -78,7 +86,8 @@ These are planning constraints, not endpoint specifications:
 
 ## Conventions still open
 
-Versioning (proposed `/api/v1`), error envelope, pagination/filtering,
+Versioning and the error envelope are fixed by D45. Still open:
+pagination/filtering,
 optimistic concurrency, rate limits, uploads, request IDs in responses, and
 deprecation policy. Record them in the [register](../architecture/decisions.md).
 

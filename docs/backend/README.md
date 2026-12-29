@@ -10,9 +10,10 @@
 `apps/api` (F01) validates `BILLNOSH_*` configuration, binds an Axum listener,
 assigns and propagates `x-request-id`, logs request spans (path only, no query
 or headers) as JSON or pretty output, and drains in-flight requests on
-SIGINT/SIGTERM within a bounded grace period. It mounts no routes.
-`apps/worker` still prints a message and exits. There is no database
-connection, job processor, or handler. The
+SIGINT/SIGTERM within a bounded grace period. F04 adds the lazy `billnosh-db`
+pool, Utoipa-annotated health routes and the common error envelope.
+`apps/worker` still prints a message and exits. There is no job processor or
+business handler. The
 workspace (edition 2024, Rust 1.100.1 pinned in `rust-toolchain.toml`) has 20
 members and passes `cargo fmt`, `cargo check`, `cargo clippy -D warnings`,
 and `cargo test`. `Cargo.lock` is committed.
