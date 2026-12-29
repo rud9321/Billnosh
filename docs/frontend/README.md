@@ -10,8 +10,30 @@
 `apps/web` (`@billnosh/web`) is a Next.js 16 App Router app with a root layout
 and an intentionally empty root page. Route-group folders exist but contain no
 pages or layouts yet. Tailwind 4, TypeScript (via `@billnosh/config`), ESLint,
-Vitest, and shadcn/ui configuration (`components.json`) are in place. No
-shadcn components, screens, providers, auth flow, or API integration exist.
+Vitest, and shadcn/ui configuration (`components.json`) are in place. F03 added
+design tokens, accessible primitives and formatting helpers (below); no
+screens, providers, auth flow, or API integration exist.
+
+### Design foundation (F03)
+
+- **Tokens** live in `src/styles/globals.css` (`@theme`): navy `primary`
+  (#002150), orange `highlight` (#F86800), semantic `destructive`, `success`,
+  `warning`, `info`, `muted`, `border`, `input`, `ring`, plus Inter via
+  `next/font` with a Devanagari fallback. Orange surfaces always carry navy
+  text (white on orange is only 3:1); never use orange as body text on white.
+  Contrast was checked against WCAG 2.2 AA. One `:focus-visible` outline and
+  `prefers-reduced-motion` handling are global.
+- **Primitives:** `components/ui` (`Button` with `loading`, `Input`,
+  `Textarea`, `Select`, `Label`), `components/forms/field.tsx` (binds label,
+  hint and error to a control through `aria-describedby`/`aria-invalid`),
+  `components/common` (`Alert`, `LoadingState`, `EmptyState`, `ErrorState`,
+  `AccessDeniedState`). Controls are at least 44px tall for touch.
+- **Locale:** `lib/utils/format.ts` formats for `en-IN` (launch locale; other
+  languages need approval). `formatMoney` hands the API string to `Intl` as an
+  exact decimal, never as a JavaScript number, and shows a dash for malformed
+  input. Dates are displayed in an explicit time zone (default `Asia/Kolkata`;
+  pass the outlet's zone) with `Intl`, because `date-fns` alone uses the
+  browser's zone. Keep `date-fns` for parsing and date arithmetic.
 
 ## Route groups and URLs
 
