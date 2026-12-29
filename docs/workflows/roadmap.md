@@ -241,7 +241,7 @@ optional behavior within a row. No row grants permission.
 
 ### Current handoff
 
-As of 29 December 2026, F01-F04 are implemented and awaiting review; no other
+As of 29 December 2026, F01-F05 are implemented and awaiting review; no other
 ledger task has started. F01-F03 have no earlier implementation dependencies, but
 each needs its own approved inputs. F04 waits for wave a, F05 for F04.
 Do not assign a whole epic from a single task approval.
@@ -323,6 +323,7 @@ Entry: approved foundation scope; no business data or screens.
 | F02 | 2026-12-24 | Implemented | Owner delegated task choice and asked for branch-only work, 24 December 2026 | `crates/core` (`Id`, `Money`, `Timestamp`), `crates/db` (lazy pool, `ping`, transactions). fmt and Clippy clean. Manual against Compose PostgreSQL 18: ping, transaction, `uuidv7()` value accepted, UUIDv4 rejected, decimal JSON as string; with PostgreSQL stopped ping reports unavailable in the 2 s timeout and recovers without restart; config errors omit the URL. `pnpm db:migrate` not run (SQLx CLI not installed; no migrations by design). No automated tests per policy. | Pending |
 | F03 | 2026-12-24 | Implemented | Owner approved F03 after planning review (navy #002150, orange #F86800, English en-IN), 24 December 2026 | Tokens in `globals.css`; `components/ui`, `components/forms/field.tsx`, `components/common`; `lib/utils/format.ts`; Inter via `next/font`, `lang="en-IN"`. Lint, typecheck and `build:web` pass. Manual in browser on a temporary page (removed): accessible names, hint/error wiring, `aria-invalid`, loading `aria-busy`, 44px controls, 2px focus ring, `₹50,00,000.00` from a string, IST date conversion. Contrast computed for all token pairs (WCAG 2.2 AA). Not verified: real keyboard Tab traversal (tool limitation), screen readers, phone/tablet viewports. No automated tests per policy. | Pending |
 | F04 | 2026-12-29 | Implemented | Owner approved F04 and combining F01-F03 on one branch, 29 December 2026 | `apps/api` state, routes, errors and OpenAPI modules; dev-only `/api` rewrite in `apps/web/next.config.ts`. Manual: live and ready 200; with PostgreSQL stopped live 200 and ready 503 in 3 s, recovering without restart; 404 and 405 use the error envelope; browser fetch from the web origin returns 200 with `x-request-id`; web serves with the API stopped; OpenAPI document lists both routes. No automated tests per policy. | Pending |
+| F05 | 2026-12-29 | Implemented | Owner approved F05 after planning review, 29 December 2026 | `export-openapi` binary, `scripts/generate-api`, `@billnosh/api-client` with `openapi-fetch`, `apps/web/src/lib/api/client.ts`, CI `api-contract` job. Manual: two generations produce identical files; an unknown path fails typecheck; the client reaches readiness from the browser; a modified generated file fails the drift command. CI job not yet run on GitHub. No automated tests per policy. | Pending |
 
 ### A | Stage 1 | Provision an accountable owner (P0)
 

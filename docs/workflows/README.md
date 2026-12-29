@@ -46,7 +46,7 @@ register when behavior or agreed design changes.
 Root package scripts orchestrate frontend and Rust checks, with `:web` and
 `:rust` variants so each side can be worked on independently. They do not
 create missing tests or services. CI (`.github/workflows/ci.yml`) runs the
-web or Rust jobs only when those parts change. API generation reports a clear
-error until the Rust API exports an OpenAPI document. See the
+web or Rust jobs only when those parts change. `pnpm generate:api` exports
+OpenAPI from Rust and regenerates the TypeScript types. See the
 [contributing guide](../../CONTRIBUTING.md) for conventions and
 [onboarding](onboarding.md) for precise current commands and limitations.

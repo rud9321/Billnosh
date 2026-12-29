@@ -16,9 +16,8 @@
 Errors use `{"error":{"code":"not_found","message":"Resource not found"}}`;
 the request ID is in the `x-request-id` header. Routes are annotated with
 Utoipa and `billnosh_api::openapi::document()` builds the document in memory.
-No WebSocket, exported OpenAPI file, or generated client exists yet. `packages/api-client` is an empty
-directory. `pnpm generate:api` works but exits with an explanatory error until
-`packages/api-client/openapi.json` exists.
+`@billnosh/api-client` (F05) holds the exported OpenAPI document, generated
+types and typed client. No WebSocket exists yet.
 
 ## Same-origin routing (D9)
 
@@ -39,17 +38,19 @@ routing is added with the first WebSocket. The frontend therefore calls relative
 
 ```text
 Rust handlers + utoipa / utoipa-axum annotations
-  -> export step writes packages/api-client/openapi.json   (no running server)
-  -> pnpm generate:api  (openapi-typescript)
-  -> packages/api-client/src/schema.d.ts
+  -> pnpm generate:api
+       export-openapi writes packages/api-client/openapi.json   (no running server)
+       openapi-typescript writes packages/api-client/src/schema.d.ts
   -> typed client (openapi-fetch) used by apps/web, later desktop/mobile
 ```
 
-- F04 supplies the first annotated route. F05 adds a standalone exporter
-  in `apps/api` that serializes the Utoipa `OpenApi` document without a
-  listener, and packages the typed client in `packages/api-client` with
-  `openapi-fetch` subject to dependency review.
-- CI will regenerate both files and fail if the committed copies differ.
+- `export-openapi` (`apps/api/src/bin`) serializes the Utoipa document without
+  a listener or runtime configuration. `pnpm generate:api` runs it and then
+  regenerates the types; commit both files and never edit them by hand.
+- `@billnosh/api-client` wraps `openapi-fetch` (MIT). `apps/web` uses the
+  same-origin `apiClient` from `src/lib/api/client.ts` in the browser.
+- The CI `api-contract` job runs on web or Rust changes, regenerates both
+  files and fails if the committed copies differ.
 - Frontend Zod schemas are for form UX only; Rust always validates.
 
 ## Endpoint checklist

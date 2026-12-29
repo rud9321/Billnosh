@@ -53,7 +53,7 @@ Compose provides PostgreSQL, Valkey, Mailpit, and optional observability.
 | `apps/desktop`, `apps/mobile` | Reserved.                                                                                            |
 | `crates/*`                    | Rust domains; see [backend guide](../backend/README.md) for each crate and the dependency direction. |
 | `packages/config`             | `@billnosh/config`: shared tsconfig presets.                                                         |
-| `packages/api-client`         | OpenAPI document and generated types/client (created with the first endpoint).                       |
+| `packages/api-client`         | `@billnosh/api-client`: OpenAPI document, generated types and typed client.                          |
 | `packages/validation`         | Shared Zod schemas once a second consumer (desktop/mobile) needs them.                               |
 | `database`                    | SQLx migrations, seeds, fixtures.                                                                    |
 | `infrastructure`              | Prometheus/Grafana config used by Compose; reserved Docker, Caddy, logging, backup, deployment.      |

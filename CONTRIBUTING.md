@@ -42,8 +42,8 @@ parts of the repository that changed.
 - **Database:** add a new SQLx migration for every schema change; never edit
   an applied migration. Run `cargo sqlx prepare --workspace` after changing
   checked queries and commit `.sqlx/`.
-- **API:** regenerate TypeScript types with `pnpm generate:api` after any
-  OpenAPI change; do not hand-write duplicate response types.
+- **API:** run `pnpm generate:api` after any route or schema change and commit
+  `openapi.json` and `schema.d.ts`; do not hand-write duplicate response types.
 - **Frontend:** feature code lives in `apps/web/src/features/<feature>`;
   `components/ui` holds only reusable design-system primitives.
 - **Commits and PRs:** small, focused changes; complete the pull request

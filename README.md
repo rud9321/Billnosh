@@ -22,7 +22,7 @@ agreed decisions, staged delivery, and AI-agent guidance are in the
 | `apps/desktop`, `apps/mobile`     | Reserved for future Tauri and React Native/Expo apps.                                         |
 | `crates/*`                        | Rust business domains (`billnosh-<domain>`); see the [backend guide](docs/backend/README.md). |
 | `packages/config`                 | Shared TypeScript configuration presets (`@billnosh/config`).                                 |
-| `packages/api-client`             | Reserved for the OpenAPI-generated TypeScript client.                                         |
+| `packages/api-client`             | `@billnosh/api-client`: OpenAPI document, generated types and typed client.                   |
 | `packages/validation`             | Reserved for shared Zod schemas.                                                              |
 | `database`                        | SQLx migrations, seeds, and fixtures (none yet).                                              |
 | `infrastructure`                  | Monitoring config used by Compose; reserved Docker, Caddy, logging, backup, deployment.       |
@@ -76,7 +76,7 @@ placeholder that exits immediately. Full details are in
 | `pnpm test:e2e`                                       | Playwright (run `pnpm --filter @billnosh/e2e exec playwright install` once). |
 | `pnpm format` / `format:check`                        | Prettier for web, config, and docs. Use `cargo fmt --all` for Rust.          |
 | `pnpm db:migrate`                                     | Run SQLx migrations (needs SQLx CLI and `DATABASE_URL`; none exist yet).     |
-| `pnpm generate:api`                                   | Generate TypeScript API types from `packages/api-client/openapi.json`.       |
+| `pnpm generate:api`                                   | Export OpenAPI from Rust and generate TypeScript types (needs Rust).         |
 | `cargo deny check`                                    | Rust dependency license and advisory policy (`cargo install cargo-deny`).    |
 
 ## License

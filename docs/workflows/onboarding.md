@@ -48,7 +48,7 @@ http://localhost:3001. Mailpit's inbox is at http://localhost:8025.
 | `pnpm test:e2e`                                    | Playwright; first run `pnpm --filter @billnosh/e2e exec playwright install chromium`. Starts the dev server automatically. |
 | `pnpm format` / `format:check`                     | Prettier (TS, JSON, YAML, Markdown). Rust: `cargo fmt --all`.                                                              |
 | `pnpm db:migrate`                                  | SQLx migrations; needs SQLx CLI and `DATABASE_URL` in your shell. None exist yet.                                          |
-| `pnpm generate:api`                                | Generates API types; fails with a clear message until an OpenAPI file exists.                                              |
+| `pnpm generate:api`                                | Exports OpenAPI from Rust and regenerates TypeScript types; commit both outputs. Needs Rust.                               |
 | `cargo deny check`                                 | Rust license/advisory/source policy.                                                                                       |
 
 Use `pnpm --filter @billnosh/web <script>` to run a single package's script.
@@ -79,7 +79,8 @@ Use `pnpm --filter @billnosh/web <script>` to run a single package's script.
   `.gitattributes` (LF, except PowerShell/batch files).
 - CI (`.github/workflows/ci.yml`) runs format, lint, typecheck, tests, and
   build for the web side, and fmt, Clippy, tests, and cargo-deny for Rust,
-  only when those areas change.
+  only when those areas change. An `api-contract` job fails when the
+  generated API files are out of date.
 - Read [CONTRIBUTING.md](../../CONTRIBUTING.md) before your first change.
 - Before planning product work, read the
   [product and implementation plan](product-plan.md); it records agreed

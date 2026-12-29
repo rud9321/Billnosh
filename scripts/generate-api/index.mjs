@@ -1,6 +1,6 @@
-// Generates TypeScript API types from the OpenAPI document exported by the Rust API.
-// The Rust export step is added together with the first endpoint (see docs/api/README.md).
-import { existsSync } from "node:fs";
+// Exports the OpenAPI document from the Rust API and generates TypeScript
+// types from it. Both outputs are committed and checked for drift in CI.
+import { execFileSync } from "node:child_process";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -10,13 +10,11 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", ".
 const specPath = path.join(root, "packages", "api-client", "openapi.json");
 const outputPath = path.join(root, "packages", "api-client", "src", "schema.d.ts");
 
-if (!existsSync(specPath)) {
-  console.error(
-    `Billnosh API type generation skipped: ${path.relative(root, specPath)} does not exist.\n` +
-      "Export it from the Rust API first; no OpenAPI specification exists yet.",
-  );
-  process.exit(1);
-}
+execFileSync(
+  "cargo",
+  ["run", "--quiet", "--locked", "-p", "billnosh-api", "--bin", "export-openapi", "--", specPath],
+  { cwd: root, stdio: "inherit" },
+);
 
 const ast = await openapiTS(pathToFileURL(specPath));
 await mkdir(path.dirname(outputPath), { recursive: true });

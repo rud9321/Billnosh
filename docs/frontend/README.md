@@ -70,8 +70,8 @@ in back-office URLs is an open decision.
   shared concerns. `lib/utils` exports the `cn` class helper.
 
 **Shared packages:** `@billnosh/config` (tsconfig presets, in use);
-`packages/api-client` (generated types/client, created with the first
-endpoint); `packages/validation` (Zod schemas once a second app needs them).
+`@billnosh/api-client` (generated types and client, used through
+`src/lib/api/client.ts`); `packages/validation` (Zod schemas once a second app needs them).
 shadcn components stay in `apps/web` until desktop needs them.
 
 ## Rules

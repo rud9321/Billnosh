@@ -1,0 +1,20 @@
+{
+  "name": "@billnosh/api-client",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "openapi-fetch": "^0.17.0"
+  },
+  "devDependencies": {
+    "@billnosh/config": "workspace:*",
+    "typescript": "^5.9.3"
+  }
+}
