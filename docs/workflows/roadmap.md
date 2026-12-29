@@ -320,6 +320,7 @@ Entry: approved foundation scope; no business data or screens.
 | ID | Date | Status | Approval reference | Evidence or blocker | Reviewer |
 |---|---|---|---|---|---|
 | F01 | 2026-12-24 | Implemented | Owner authorized F01 implementation after planning review, 24 December 2026 | `apps/api` config, middleware, `lib.rs`, `main.rs`; `pnpm dev:api`. fmt and Clippy clean. Manual: invalid variables exit 2 without echoing values; `x-request-id` generated (UUIDv7) or preserved; JSON request logs omit query strings; SIGTERM drains and forces close after grace. No automated tests per policy. | Pending |
+| F02 | 2026-12-24 | Implemented | Owner delegated task choice and asked for branch-only work, 24 December 2026 | `crates/core` (`Id`, `Money`, `Timestamp`), `crates/db` (lazy pool, `ping`, transactions). fmt and Clippy clean. Manual against Compose PostgreSQL 18: ping, transaction, `uuidv7()` value accepted, UUIDv4 rejected, decimal JSON as string; with PostgreSQL stopped ping reports unavailable in the 2 s timeout and recovers without restart; config errors omit the URL. `pnpm db:migrate` not run (SQLx CLI not installed; no migrations by design). No automated tests per policy. | Pending |
 
 ### A | Stage 1 | Provision an accountable owner (P0)
 

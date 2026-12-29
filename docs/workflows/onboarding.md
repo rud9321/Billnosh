@@ -56,7 +56,13 @@ Use `pnpm --filter @billnosh/web <script>` to run a single package's script.
 ## 4. Things to know
 
 - Compose reads `.env` for its own variables; it does not export them to your
-  shell. Set `DATABASE_URL` yourself for SQLx.
+  shell. Set `DATABASE_URL` yourself for SQLx. Rust code reads `DATABASE_URL`,
+  `BILLNOSH_DB_MAX_CONNECTIONS` and `BILLNOSH_DB_ACQUIRE_TIMEOUT_SECS` from the
+  shell too (see `.env.example`). `pnpm db:migrate` needs SQLx CLI; with
+  `database/migrations` empty it has nothing to apply.
+- If `POSTGRES_PORT` differs from 5432 (for example 5433 when another
+  PostgreSQL already uses 5432), put the same port in `DATABASE_URL`. With
+  Colima, run `colima start` before `docker compose up -d`.
 - The API reads `BILLNOSH_API_ADDR`, `BILLNOSH_LOG_FORMAT` (`json`/`pretty`),
   `BILLNOSH_SHUTDOWN_GRACE_SECS` (1-300) and `RUST_LOG` from your shell; it
   does not load `.env`. An invalid value exits with code 2 and names the
