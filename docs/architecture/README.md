@@ -65,9 +65,9 @@ Compose provides PostgreSQL, Valkey, Mailpit, and optional observability.
 
 | Area          | Technology                                                                                 | Status                                          |
 | ------------- | ------------------------------------------------------------------------------------------ | ----------------------------------------------- |
-| Frontend      | Next.js 16, React 19, TypeScript 5.9, Tailwind 4, shadcn/ui, Radix UI, Lucide              | Tokens and primitives (F03); no screens. |
+| Frontend      | Next.js 16, React 19, TypeScript 5.9, Tailwind 4, shadcn/ui, Radix UI, Lucide              | Tokens and primitives (F03); no screens.        |
 | Frontend libs | Zustand, TanStack Query/Table, React Hook Form, Zod, Recharts, React Konva, date-fns       | Declared; integrate per approved module.        |
-| Backend       | Rust 1.100 (edition 2024), Axum, Tokio, SQLx 0.9, Serde, Tower/tower-http, Tracing, Utoipa | In use by the API and `db` (F01, F02, F04). |
+| Backend       | Rust 1.100 (edition 2024), Axum, Tokio, SQLx 0.9, Serde, Tower/tower-http, Tracing, Utoipa | In use by the API and `db` (F01, F02, F04).     |
 | Backend libs  | rust_decimal, uuid (v7), time, thiserror, anyhow, argon2, fred (Valkey)                    | Pinned in workspace; not yet used.              |
 | Data          | PostgreSQL 18, Valkey 9                                                                    | Local Compose; no schema.                       |
 | Local tools   | Mailpit; Prometheus, Loki, Grafana (`observability` profile)                               | Local Compose.                                  |

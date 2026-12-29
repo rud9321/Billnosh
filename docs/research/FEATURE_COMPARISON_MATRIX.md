@@ -6,31 +6,31 @@ the cited pages**, not complete products or subscription entitlements.
 Each column key maps to its source below. A dash means not established in
 this review, **not** that a product lacks a feature. No hands-on verification.
 
-| Capability | RW | GF | SP | UP | SQ | TO | LS | OR | MM |
-|---|---|---|---|---|---|---|---|---|---|
-| POS | Handheld | Mobile | Web/mobile | POS connector | Restaurant | - | Restaurant | Simphony | - |
-| Billing and payments | Checkout | Billing | Payments | - | Split checks | Check payments | Payments | Payments | Supplier invoices |
-| Tables | Tables | Floor pricing | Tables | - | Seats | - | Floor plans | - | - |
-| Order management | Counter/table | KOT | Online relay | Shared inbox | Source filters | Create/update | Tableside | Orders | Purchasing |
-| Menu management | Central sync | Modifiers | - | Channel updates | Items/menus | - | Menus | Updates | - |
-| Inventory | Ingredients | Counts/waste | Stock | - | Tracking | - | Ingredients | Inventory | Stock |
-| Procurement | Supply chain | - | - | - | - | - | - | - | Purchasing |
-| Recipes and costing | Ingredient costs | BOM/costs | Recipes | - | - | - | - | - | Recipe costing |
-| Kitchen | Routing/KDS | KOT/KDS | Print/display | - | Routing/timers | - | KDS | Kitchen | - |
-| CRM and guest data | - | CRM | Feedback | - | House accounts | Order data | Guest behavior | Engagement | - |
-| Loyalty | - | - | Loyalty | - | Kiosk integration | - | - | CrowdTwist | - |
-| Online ordering | QR/web/app | Contactless | Portal relay | Delivery | Branded page | Delivery updates | QR/web | - | - |
-| Delivery aggregators | Middleware | Aggregators | Named channels | Named channels | Partner orders | - | Consolidation | - | - |
-| Multi-outlet | Menu sync | - | Outlets | - | Per-site plans | - | Locations | Brand scale | - |
-| Franchise management | - | - | Advertised | - | - | - | - | - | - |
-| Reporting | Enterprise | - | Sales | - | Day close | - | - | Reports | Profitability |
-| Analytics | Brand/region | - | Analytics | - | KDS metrics | - | Benchmarks | - | Cost trends |
-| Staff operations | - | Steward assignment | Captain app | - | - | - | Performance | - | - |
-| Accounting integrations | - | - | - | - | - | - | Bookkeeping | - | - |
-| Offline capabilities | Continuity claim | Billing/KOT | - | - | - | - | - | - | - |
-| Subscriptions | - | - | - | - | Plans; recurring API | - | - | - | - |
-| APIs | - | - | - | Partner route | Subscriptions | Orders | Partner API | API framework | - |
-| Enterprise operations | Commissary | Production | Franchise | Channel hub | Custom pricing | - | Hotel PMS | Kiosks/partners | Group costs |
+| Capability              | RW               | GF                 | SP             | UP              | SQ                   | TO               | LS             | OR              | MM                |
+| ----------------------- | ---------------- | ------------------ | -------------- | --------------- | -------------------- | ---------------- | -------------- | --------------- | ----------------- |
+| POS                     | Handheld         | Mobile             | Web/mobile     | POS connector   | Restaurant           | -                | Restaurant     | Simphony        | -                 |
+| Billing and payments    | Checkout         | Billing            | Payments       | -               | Split checks         | Check payments   | Payments       | Payments        | Supplier invoices |
+| Tables                  | Tables           | Floor pricing      | Tables         | -               | Seats                | -                | Floor plans    | -               | -                 |
+| Order management        | Counter/table    | KOT                | Online relay   | Shared inbox    | Source filters       | Create/update    | Tableside      | Orders          | Purchasing        |
+| Menu management         | Central sync     | Modifiers          | -              | Channel updates | Items/menus          | -                | Menus          | Updates         | -                 |
+| Inventory               | Ingredients      | Counts/waste       | Stock          | -               | Tracking             | -                | Ingredients    | Inventory       | Stock             |
+| Procurement             | Supply chain     | -                  | -              | -               | -                    | -                | -              | -               | Purchasing        |
+| Recipes and costing     | Ingredient costs | BOM/costs          | Recipes        | -               | -                    | -                | -              | -               | Recipe costing    |
+| Kitchen                 | Routing/KDS      | KOT/KDS            | Print/display  | -               | Routing/timers       | -                | KDS            | Kitchen         | -                 |
+| CRM and guest data      | -                | CRM                | Feedback       | -               | House accounts       | Order data       | Guest behavior | Engagement      | -                 |
+| Loyalty                 | -                | -                  | Loyalty        | -               | Kiosk integration    | -                | -              | CrowdTwist      | -                 |
+| Online ordering         | QR/web/app       | Contactless        | Portal relay   | Delivery        | Branded page         | Delivery updates | QR/web         | -               | -                 |
+| Delivery aggregators    | Middleware       | Aggregators        | Named channels | Named channels  | Partner orders       | -                | Consolidation  | -               | -                 |
+| Multi-outlet            | Menu sync        | -                  | Outlets        | -               | Per-site plans       | -                | Locations      | Brand scale     | -                 |
+| Franchise management    | -                | -                  | Advertised     | -               | -                    | -                | -              | -               | -                 |
+| Reporting               | Enterprise       | -                  | Sales          | -               | Day close            | -                | -              | Reports         | Profitability     |
+| Analytics               | Brand/region     | -                  | Analytics      | -               | KDS metrics          | -                | Benchmarks     | -               | Cost trends       |
+| Staff operations        | -                | Steward assignment | Captain app    | -               | -                    | -                | Performance    | -               | -                 |
+| Accounting integrations | -                | -                  | -              | -               | -                    | -                | Bookkeeping    | -               | -                 |
+| Offline capabilities    | Continuity claim | Billing/KOT        | -              | -               | -                    | -                | -              | -               | -                 |
+| Subscriptions           | -                | -                  | -              | -               | Plans; recurring API | -                | -              | -               | -                 |
+| APIs                    | -                | -                  | -              | Partner route   | Subscriptions        | Orders           | Partner API    | API framework   | -                 |
+| Enterprise operations   | Commissary       | Production         | Franchise      | Channel hub     | Custom pricing       | -                | Hotel PMS      | Kiosks/partners | Group costs       |
 
 ## Source key
 

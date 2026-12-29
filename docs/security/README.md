@@ -58,12 +58,12 @@ owner credential replacement and E01-E04 enforce scoped authorization.
 Offline device access (L01) needs a separate expiry, lock and reconciliation
 policy; an online cookie alone is not offline authorization.
 
-| Element   | Decision                                                                                        |
-| --------- | ----------------------------------------------------------------------------------------------- |
-| Owner     | Rust (`billnosh-auth`); no TypeScript auth framework.                                           |
-| Passwords | Argon2id (`argon2` crate).                                                                      |
-| Sessions  | Opaque random token; only its hash is stored in PostgreSQL; optional Valkey cache.              |
-| Transport | HttpOnly, Secure, SameSite cookie on the single origin (D9).                                    |
+| Element   | Decision                                                                                                                                                                     |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Owner     | Rust (`billnosh-auth`); no TypeScript auth framework.                                                                                                                        |
+| Passwords | Argon2id (`argon2` crate).                                                                                                                                                   |
+| Sessions  | Opaque random token; only its hash is stored in PostgreSQL; optional Valkey cache.                                                                                           |
+| Transport | HttpOnly, Secure, SameSite cookie on the single origin (D9).                                                                                                                 |
 | Open      | Session lifetime and rotation, MFA enrollment/recovery and scope beyond superadmins, temporary credential delivery/expiry, CSRF token strategy, brute-force and rate limits. |
 
 ## High-risk areas

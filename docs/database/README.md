@@ -55,21 +55,21 @@ stations, and delivery sources work.
 
 ## Candidate entities by domain crate
 
-| Crate                       | Candidate entities                                                                    |
-| --------------------------- | ------------------------------------------------------------------------------------- |
-| `auth`                      | users, user_credentials, sessions                                                     |
-| `tenancy`                   | businesses, business_members, outlets, outlet_members                                 |
-| `permissions`               | roles, permissions, role_permissions, member_roles                                    |
-| `catalog`                   | menus, outlet menu assignments, categories, products, variants, modifier groups/options, outlet overrides |
-| `dining`                    | floors, restaurant_tables, table_seats, table_qr_tokens                               |
-| `orders`                    | orders, order_items, order_item_modifiers, order_events                               |
-| `kitchen`                   | kitchen_stations, kitchen_tickets, kitchen_ticket_items                               |
-| `billing` / `payments`      | bills, bill items, tax/price snapshots, correction records, payments, transactions, refunds |
-| `subscriptions`             | subscription_plans, subscriptions, subscription_features                              |
-| `audit`                     | audit_logs                                                                            |
-| `db`                        | outbox_events, jobs                                                                   |
-| future inventory (Stage 11) | ingredients, units/conversions, recipes, recipe components, suppliers, purchase orders, receipts, stock movements, locations, transfers, counts, waste, batches/expiry |
-| future accounting (Stage 13) | sales/purchase documents, credit/debit notes, customer/supplier balances, payment reconciliation |
+| Crate                        | Candidate entities                                                                                                                                                     |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `auth`                       | users, user_credentials, sessions                                                                                                                                      |
+| `tenancy`                    | businesses, business_members, outlets, outlet_members                                                                                                                  |
+| `permissions`                | roles, permissions, role_permissions, member_roles                                                                                                                     |
+| `catalog`                    | menus, outlet menu assignments, categories, products, variants, modifier groups/options, outlet overrides                                                              |
+| `dining`                     | floors, restaurant_tables, table_seats, table_qr_tokens                                                                                                                |
+| `orders`                     | orders, order_items, order_item_modifiers, order_events                                                                                                                |
+| `kitchen`                    | kitchen_stations, kitchen_tickets, kitchen_ticket_items                                                                                                                |
+| `billing` / `payments`       | bills, bill items, tax/price snapshots, correction records, payments, transactions, refunds                                                                            |
+| `subscriptions`              | subscription_plans, subscriptions, subscription_features                                                                                                               |
+| `audit`                      | audit_logs                                                                                                                                                             |
+| `db`                         | outbox_events, jobs                                                                                                                                                    |
+| future inventory (Stage 11)  | ingredients, units/conversions, recipes, recipe components, suppliers, purchase orders, receipts, stock movements, locations, transfers, counts, waste, batches/expiry |
+| future accounting (Stage 13) | sales/purchase documents, credit/debit notes, customer/supplier balances, payment reconciliation                                                                       |
 
 Create tables only with the module that needs them.
 

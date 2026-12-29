@@ -51,11 +51,11 @@ No equipment, live outlet, provider account or merchant agreement was inspected.
 
 ### Device and printer coverage
 
-| Public reference evidence | Billnosh pilot recommendation (D5/D32/D39) | Still required before listing as supported |
-|---|---|---|
-| POS Types comparison, 16 July 2026: phone-only Android edition covers takeaway, billing and KOT, not offline or tables. Android POS describes a 7-inch or larger device or all-in-one terminal, one billing device, basic tables and up to five days of offline billing. | O02/M02: retain full cashier scope on phones. Include an Android phone, tablet and integrated touch terminal in the candidate fleet. Do not inherit a phone restriction, five-day guarantee or tablet minimum. | Record OS and browser/app versions, usable viewport, local persistence, background resume, cash, table rounds and print path per device. iPhone/iPad parity is unverified. |
-| Local Hardware & Setup Guide, 8 July 2026: Windows 11+ bridge, SSD and UPS; desktop clients on Windows/Mac. The local edition uses a site server. | L01-L07: start with a Windows desktop/terminal, keyboard and touch, plus tablet and phone. Keep central SaaS and offline clients. A dedicated outlet server is not selected. | Establish concurrent terminal count, device ownership, local network dependencies, uptime during power loss and update/recovery behavior. |
-| Hardware Integration guide: 80 mm thermal receipts, kitchen printers by station, LAN, USB and Bluetooth; Epson, TVS and Bixolon are named families. | B03/K01/K04/L04: prioritize wired LAN for kitchen stations, USB for fixed counters and Bluetooth only on compatible mobile setups. Evaluate ESC/POS support per model. | Identify exact model, firmware, driver, connection, paper width, supported scripts, cutter, drawer and status signals. No blanket brand, 58 mm or browser-direct printing claim. |
+| Public reference evidence                                                                                                                                                                                                                                                | Billnosh pilot recommendation (D5/D32/D39)                                                                                                                                                                     | Still required before listing as supported                                                                                                                                       |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| POS Types comparison, 16 July 2026: phone-only Android edition covers takeaway, billing and KOT, not offline or tables. Android POS describes a 7-inch or larger device or all-in-one terminal, one billing device, basic tables and up to five days of offline billing. | O02/M02: retain full cashier scope on phones. Include an Android phone, tablet and integrated touch terminal in the candidate fleet. Do not inherit a phone restriction, five-day guarantee or tablet minimum. | Record OS and browser/app versions, usable viewport, local persistence, background resume, cash, table rounds and print path per device. iPhone/iPad parity is unverified.       |
+| Local Hardware & Setup Guide, 8 July 2026: Windows 11+ bridge, SSD and UPS; desktop clients on Windows/Mac. The local edition uses a site server.                                                                                                                        | L01-L07: start with a Windows desktop/terminal, keyboard and touch, plus tablet and phone. Keep central SaaS and offline clients. A dedicated outlet server is not selected.                                   | Establish concurrent terminal count, device ownership, local network dependencies, uptime during power loss and update/recovery behavior.                                        |
+| Hardware Integration guide: 80 mm thermal receipts, kitchen printers by station, LAN, USB and Bluetooth; Epson, TVS and Bixolon are named families.                                                                                                                      | B03/K01/K04/L04: prioritize wired LAN for kitchen stations, USB for fixed counters and Bluetooth only on compatible mobile setups. Evaluate ESC/POS support per model.                                         | Identify exact model, firmware, driver, connection, paper width, supported scripts, cutter, drawer and status signals. No blanket brand, 58 mm or browser-direct printing claim. |
 
 Record each combination as **candidate**, **observed**, **accepted** or
 **unsupported**, with outlet, operator, date and evidence. All combinations
@@ -73,14 +73,14 @@ proposed variations within the existing scope; not every venue needs every
 feature. The reference POS overview, cafe operations guide, food-court guide
 (9 July 2026) and bakery product page informed this mapping.
 
-| Venue | Service path and exception to resolve | Ledger |
-|---|---|---|
-| QSR, cafe, juice counter, food truck | Counter or takeaway, rapid modifiers, beverage/food station split, pickup handoff. Keep the original order if printing fails. | O, K, Q04 |
-| Table service, fine dining, bar or brewery | Waiter or QR, multiple rounds, station routing, transfers, split bills and mixed tenders. Preserve dispatched rounds; review regulated items and jurisdiction separately. | D, O, B, P, K, Q |
-| Pizzeria, delivery restaurant, cloud kitchen | Map variants and add-ons across owned web, messaging and aggregators; accept, route, mark ready, hand to rider and match payout. Preserve one order on repeated notifications. | C, Q, I, R |
-| Food court or canteen | Identify counter, station and collection point; reconcile each till. Keep approved deferred payment distinct from prepaid wallets. Tokens and wallets are not automatically pilot scope. | O, P, K, R; X03 conditional |
-| Bakery, sweet shop, dessert or ice cream counter | Distinguish piece, weight and recipe units, batch expiry, daily waste and pickup. Confirm scale integration separately from quantity precision. | C, Q04, N, U |
-| Multi-outlet chain or central kitchen | Publish inherited menus, preserve local overrides, dispatch and receive stock, reconcile shortages and report by authorized outlet. | C, N, U, R |
+| Venue                                            | Service path and exception to resolve                                                                                                                                                    | Ledger                      |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| QSR, cafe, juice counter, food truck             | Counter or takeaway, rapid modifiers, beverage/food station split, pickup handoff. Keep the original order if printing fails.                                                            | O, K, Q04                   |
+| Table service, fine dining, bar or brewery       | Waiter or QR, multiple rounds, station routing, transfers, split bills and mixed tenders. Preserve dispatched rounds; review regulated items and jurisdiction separately.                | D, O, B, P, K, Q            |
+| Pizzeria, delivery restaurant, cloud kitchen     | Map variants and add-ons across owned web, messaging and aggregators; accept, route, mark ready, hand to rider and match payout. Preserve one order on repeated notifications.           | C, Q, I, R                  |
+| Food court or canteen                            | Identify counter, station and collection point; reconcile each till. Keep approved deferred payment distinct from prepaid wallets. Tokens and wallets are not automatically pilot scope. | O, P, K, R; X03 conditional |
+| Bakery, sweet shop, dessert or ice cream counter | Distinguish piece, weight and recipe units, batch expiry, daily waste and pickup. Confirm scale integration separately from quantity precision.                                          | C, Q04, N, U                |
+| Multi-outlet chain or central kitchen            | Publish inherited menus, preserve local overrides, dispatch and receive stock, reconcile shortages and report by authorized outlet.                                                      | C, N, U, R                  |
 
 ### Proposed measurable pilot gates
 
@@ -89,13 +89,13 @@ the cafe guide describes a different end-to-end journey. Neither supplies
 comparable percentile evidence. The following are **Billnosh proposals**,
 not vendor measurements, contractual promises or completed validation.
 
-| Measure | Proposed threshold and boundary |
-|---|---|
-| Cash invoice | 95th percentile under 4 seconds from final confirmation to durable issue and receipt queued, excluding physical paper travel. Measure online and offline separately where legal issuance is permitted. |
-| Kitchen dispatch | 95th percentile at most 2 seconds from accepted dispatch to visible KDS ticket or station queue acknowledgement on a healthy LAN. Measure physical print completion separately. |
-| Failure visibility | Within 10 seconds of detected printer failure or timeout, show failed/unknown status, station and recovery owner; no automatic redispatch of food. |
-| Offline recovery | Proposed initial observation: 2 hours of WAN loss and 100 queued operations per terminal. After stable reconnect, every operation acknowledged or explicitly flagged within 5 minutes. No silent loss, duplicate issue or repeated consumption. This is not the maximum supported outage. |
-| Financial and access integrity | Zero unauthorized outlet disclosures, duplicate financial effects or unexplained missing entries. Every close variance has a reason, responsible person and disposition; a pending provider payout is not a failed payment. |
+| Measure                        | Proposed threshold and boundary                                                                                                                                                                                                                                                           |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cash invoice                   | 95th percentile under 4 seconds from final confirmation to durable issue and receipt queued, excluding physical paper travel. Measure online and offline separately where legal issuance is permitted.                                                                                    |
+| Kitchen dispatch               | 95th percentile at most 2 seconds from accepted dispatch to visible KDS ticket or station queue acknowledgement on a healthy LAN. Measure physical print completion separately.                                                                                                           |
+| Failure visibility             | Within 10 seconds of detected printer failure or timeout, show failed/unknown status, station and recovery owner; no automatic redispatch of food.                                                                                                                                        |
+| Offline recovery               | Proposed initial observation: 2 hours of WAN loss and 100 queued operations per terminal. After stable reconnect, every operation acknowledged or explicitly flagged within 5 minutes. No silent loss, duplicate issue or repeated consumption. This is not the maximum supported outage. |
+| Financial and access integrity | Zero unauthorized outlet disclosures, duplicate financial effects or unexplained missing entries. Every close variance has a reason, responsible person and disposition; a pending provider payout is not a failed payment.                                                               |
 
 For each target combination record the observed busiest 15-minute order
 volume, concurrent terminals, items per order, station count, network state
@@ -134,12 +134,13 @@ the onboarding flow need separate approval.
 
 The additional notes propose an emailed one-time setup link for an owner and
 postponing subscription plans, CSV imports, and ownership transfer from Stage
+
 1. These remain recommendations, not user decisions. An owner-selected
-password setup link must be evaluated against the agreed temporary-credential
-and mandatory-replacement workflow before changing it. CSV imports are
-planned for consideration at the last stage; exact timing and inclusion
-remain open. Superadmin MFA is now required under D40; its details still need
-design.
+   password setup link must be evaluated against the agreed temporary-credential
+   and mandatory-replacement workflow before changing it. CSV imports are
+   planned for consideration at the last stage; exact timing and inclusion
+   remain open. Superadmin MFA is now required under D40; its details still need
+   design.
 
 The notes also describe separate staff profiles, biller-specific discount
 rights, language preferences, and restricting a biller to permitted dining

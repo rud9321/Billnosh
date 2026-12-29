@@ -41,14 +41,14 @@ Route groups (folders in parentheses) don't change URLs; each gets its own
 `layout.tsx` when its first page is built, which is how POS and kitchen get
 full-screen layouts while the back office keeps a sidebar.
 
-| Group          | URLs                                                                                                                               | Layout intent                         |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| `(auth)`       | `/login`, `/register`, `/forgot-password`                                                                                          | Minimal, centered                     |
-| `(platform)`   | `/platform-admin/{dashboard,businesses,subscriptions,settings}`                                                                    | Platform admin shell                  |
-| `(backoffice)` | `/dashboard/{overview,outlets,employees,menus,products,floors,tables,payments,customers,integrations,reports,settings}`, `/orders` | Sidebar with business/outlet switcher |
+| Group          | URLs                                                                                                                               | Layout intent                              |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| `(auth)`       | `/login`, `/register`, `/forgot-password`                                                                                          | Minimal, centered                          |
+| `(platform)`   | `/platform-admin/{dashboard,businesses,subscriptions,settings}`                                                                    | Platform admin shell                       |
+| `(backoffice)` | `/dashboard/{overview,outlets,employees,menus,products,floors,tables,payments,customers,integrations,reports,settings}`, `/orders` | Sidebar with business/outlet switcher      |
 | `(pos)`        | `/pos`                                                                                                                             | Full-screen, touch-first, keyboard-capable |
-| `(kitchen)`    | `/kitchen`                                                                                                                         | Full-screen KDS, large type           |
-| `(public)`     | `/order/[businessSlug]/[outletSlug]`                                                                                               | Customer-facing, mobile-first, SSR    |
+| `(kitchen)`    | `/kitchen`                                                                                                                         | Full-screen KDS, large type                |
+| `(public)`     | `/order/[businessSlug]/[outletSlug]`                                                                                               | Customer-facing, mobile-first, SSR         |
 
 The table for QR ordering comes from a QR token (query string or later
 segment), not from the path. Whether the active business/outlet also appears

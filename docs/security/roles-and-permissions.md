@@ -58,17 +58,17 @@ These are role templates for requirements workshops only; their grants are not
 approved. Organizations may create custom roles after the permission model is
 approved.
 
-| Scope | Candidate role family | Typical responsibility to evaluate |
-|---|---|---|
-| Platform | Superadmin / platform admin | Provision organizations and platform settings; persistent cross-tenant access is audited. |
-| Organization | Owner | Organization settings, outlets, employees, roles, tax/policy decisions, and business-wide reports. |
-| Organization | Administrator | Delegated organization operations; exact limits set by owner policy. |
-| Organization | Finance/accountant | Approved financial documents, reconciliation, and reports. |
-| Outlet | Outlet manager | Outlet operations, staff supervision, permitted approvals, and outlet reports. |
-| Outlet | Cashier/biller | POS orders, permitted bills, and payment acceptance. |
-| Outlet | Waiter/captain | Assigned tables/orders and KOT submission; billing actions only if granted. |
-| Outlet | Kitchen manager/staff | Assigned stations, tickets, and preparation-state changes. |
-| Outlet | Inventory/purchasing | Planned receiving, stock, purchase, and transfer operations; full discussed inventory is a pilot target. |
+| Scope        | Candidate role family       | Typical responsibility to evaluate                                                                       |
+| ------------ | --------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Platform     | Superadmin / platform admin | Provision organizations and platform settings; persistent cross-tenant access is audited.                |
+| Organization | Owner                       | Organization settings, outlets, employees, roles, tax/policy decisions, and business-wide reports.       |
+| Organization | Administrator               | Delegated organization operations; exact limits set by owner policy.                                     |
+| Organization | Finance/accountant          | Approved financial documents, reconciliation, and reports.                                               |
+| Outlet       | Outlet manager              | Outlet operations, staff supervision, permitted approvals, and outlet reports.                           |
+| Outlet       | Cashier/biller              | POS orders, permitted bills, and payment acceptance.                                                     |
+| Outlet       | Waiter/captain              | Assigned tables/orders and KOT submission; billing actions only if granted.                              |
+| Outlet       | Kitchen manager/staff       | Assigned stations, tickets, and preparation-state changes.                                               |
+| Outlet       | Inventory/purchasing        | Planned receiving, stock, purchase, and transfer operations; full discussed inventory is a pilot target. |
 
 Candidate roles should be least-privilege defaults. A title never grants
 permission by itself; the effective grants come from assignments and policy.

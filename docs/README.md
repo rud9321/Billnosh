@@ -32,14 +32,14 @@ and name one [ledger task](workflows/roadmap.md#execution-ledger). Check
 assigning work. The [forecast](workflows/product-plan.md#delivery-forecast)
 is a capacity model, not a commitment or implementation instruction.
 
-| Reader                      | Suggested reading order                                                                                                                                                  |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Everyone                    | This page, [product requirements](product.md), [architecture](architecture/README.md), [roadmap](workflows/roadmap.md)                                                   |
-| Frontend developer          | [Onboarding](workflows/onboarding.md), [frontend](frontend/README.md), [product plan](workflows/product-plan.md), [API](api/README.md), [testing](workflows/testing.md) |
+| Reader                      | Suggested reading order                                                                                                                                                                                                          |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Everyone                    | This page, [product requirements](product.md), [architecture](architecture/README.md), [roadmap](workflows/roadmap.md)                                                                                                           |
+| Frontend developer          | [Onboarding](workflows/onboarding.md), [frontend](frontend/README.md), [product plan](workflows/product-plan.md), [API](api/README.md), [testing](workflows/testing.md)                                                          |
 | Backend developer           | [Onboarding](workflows/onboarding.md), [backend](backend/README.md), [product plan](workflows/product-plan.md), [database](database/README.md), [roles and permissions](security/roles-and-permissions.md), [API](api/README.md) |
-| Product, design, or QA      | [Product requirements](product.md), [product plan](workflows/product-plan.md), [roadmap](workflows/roadmap.md), [frontend](frontend/README.md), [testing](workflows/testing.md) |
-| Operations                  | [Onboarding](workflows/onboarding.md), [deployment](deployment/README.md), [security](security/README.md)                                                                |
-| AI agent or new contributor | [Contributing guide](../CONTRIBUTING.md), [contributor workflow](workflows/README.md), [decisions](architecture/decisions.md), and the documents for the assigned module |
+| Product, design, or QA      | [Product requirements](product.md), [product plan](workflows/product-plan.md), [roadmap](workflows/roadmap.md), [frontend](frontend/README.md), [testing](workflows/testing.md)                                                  |
+| Operations                  | [Onboarding](workflows/onboarding.md), [deployment](deployment/README.md), [security](security/README.md)                                                                                                                        |
+| AI agent or new contributor | [Contributing guide](../CONTRIBUTING.md), [contributor workflow](workflows/README.md), [decisions](architecture/decisions.md), and the documents for the assigned module                                                         |
 
 ## Documentation map
 

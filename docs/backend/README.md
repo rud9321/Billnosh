@@ -35,26 +35,26 @@ and `cargo test`. `Cargo.lock` is committed.
 
 ## Crates and responsibilities
 
-| Crate           | Responsibility                                                              |
-| --------------- | --------------------------------------------------------------------------- |
-| `core`          | Shared primitives (IDs, money, time, pagination). No business rules.        |
-| `db`            | Connection pool, tenant-scoped transactions and job-table plumbing; outbox only if approved. |
-| `audit`         | Append-only audit log of important actions.                                 |
-| `auth`          | Credentials, sessions, password hashing.                                    |
-| `tenancy`       | Platform-provisioned businesses, outlets, memberships, and resolved tenant context. |
-| `permissions`   | Roles, permissions, and checks per business/outlet; additive grants constrained by organization policy. |
-| `employees`     | POS employee profiles, secure onboarding, invitations, assignments, activation, and offboarding. |
-| `subscriptions` | Plans, subscription state, and limits.                                      |
-| `catalog`       | Typed catalog, organization menus, outlet assignment/inheritance, local overrides, variants, modifiers, shortcodes, and pricing. |
-| `dining`        | Floors, tables, seats, layout, table status, QR tokens.                     |
-| `customers`     | Customer records for takeaway, delivery, and QR orders.                     |
-| `orders`        | Orders from every source, items, modifiers, lifecycle, order events.        |
-| `kitchen`       | Kitchen stations, KOTs, item preparation status.                            |
+| Crate           | Responsibility                                                                                                                       |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `core`          | Shared primitives (IDs, money, time, pagination). No business rules.                                                                 |
+| `db`            | Connection pool, tenant-scoped transactions and job-table plumbing; outbox only if approved.                                         |
+| `audit`         | Append-only audit log of important actions.                                                                                          |
+| `auth`          | Credentials, sessions, password hashing.                                                                                             |
+| `tenancy`       | Platform-provisioned businesses, outlets, memberships, and resolved tenant context.                                                  |
+| `permissions`   | Roles, permissions, and checks per business/outlet; additive grants constrained by organization policy.                              |
+| `employees`     | POS employee profiles, secure onboarding, invitations, assignments, activation, and offboarding.                                     |
+| `subscriptions` | Plans, subscription state, and limits.                                                                                               |
+| `catalog`       | Typed catalog, organization menus, outlet assignment/inheritance, local overrides, variants, modifiers, shortcodes, and pricing.     |
+| `dining`        | Floors, tables, seats, layout, table status, QR tokens.                                                                              |
+| `customers`     | Customer records for takeaway, delivery, and QR orders.                                                                              |
+| `orders`        | Orders from every source, items, modifiers, lifecycle, order events.                                                                 |
+| `kitchen`       | Kitchen stations, KOTs, item preparation status.                                                                                     |
 | `billing`       | POS bills, tax/discount/coupon calculation, organization document settings, immutable tax/price snapshots, and correction workflows. |
-| `payments`      | Payment transactions, split/partial payments, refunds, provider adapters.   |
-| `integrations`  | Provider-specific menu mappings/publishing, delivery adapters, webhooks, order normalization, retries, and reconciliation. |
-| `notifications` | Email (Mailpit locally) and in-app notifications.                           |
-| `reports`       | Read-only analytics queries. Never writes business data.                    |
+| `payments`      | Payment transactions, split/partial payments, refunds, provider adapters.                                                            |
+| `integrations`  | Provider-specific menu mappings/publishing, delivery adapters, webhooks, order normalization, retries, and reconciliation.           |
+| `notifications` | Email (Mailpit locally) and in-app notifications.                                                                                    |
+| `reports`       | Read-only analytics queries. Never writes business data.                                                                             |
 
 Future crates (`inventory`, and as scope requires `purchasing`/`suppliers`) are
 planned for Stage 11. Do not create empty crates before their approved module

@@ -71,13 +71,13 @@ automatically approving implementation or unrelated additional targets.
 Use the [ledger IDs](roadmap.md#execution-ledger) to trace each outcome.
 These are proposed acceptance boundaries, not claims of working software.
 
-| Milestone | Outcome to demonstrate | Evidence needed before advancing |
-|---|---|---|
-| Authorized outlet (F-A-E) | An owner can onboard individual staff and limit their work to assigned outlets. | Reviewed grants, access revocation and attributable privileged actions, including superadmin MFA. |
-| Internal service (C through K) | A cashier completes a counter sale and a waiter handles multiple table rounds without losing amendments, printing twice unintentionally or charging again on retry. | Trace order, tickets, issued documents, adjustments and tender balances separately. This is not a live pilot. |
-| Connected operations (Q-I-R) | Operators can identify each incoming order, recover missed updates and explain cash and provider differences. | For each channel record actual access, supported actions and reconciliation exceptions; unavailable channels remain blockers. |
-| Broad pilot (L-N-U-M-G plus preceding work) | Staff can continue agreed core service offline and reconcile after reconnect; full inventory, procurement and phone cashier workflows are usable. | Approved venue/channel/device/printer matrix, stock and finance reconciliation, recovery evidence and [pilot gate](#pilot-release-gate). |
-| Commercial (S) | A merchant can onboard, pay for service and obtain support without losing operational history when the plan changes. | Pilot sign-off, terms, support responsibility, recovery objectives and release authorization. |
+| Milestone                                   | Outcome to demonstrate                                                                                                                                              | Evidence needed before advancing                                                                                                         |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Authorized outlet (F-A-E)                   | An owner can onboard individual staff and limit their work to assigned outlets.                                                                                     | Reviewed grants, access revocation and attributable privileged actions, including superadmin MFA.                                        |
+| Internal service (C through K)              | A cashier completes a counter sale and a waiter handles multiple table rounds without losing amendments, printing twice unintentionally or charging again on retry. | Trace order, tickets, issued documents, adjustments and tender balances separately. This is not a live pilot.                            |
+| Connected operations (Q-I-R)                | Operators can identify each incoming order, recover missed updates and explain cash and provider differences.                                                       | For each channel record actual access, supported actions and reconciliation exceptions; unavailable channels remain blockers.            |
+| Broad pilot (L-N-U-M-G plus preceding work) | Staff can continue agreed core service offline and reconcile after reconnect; full inventory, procurement and phone cashier workflows are usable.                   | Approved venue/channel/device/printer matrix, stock and finance reconciliation, recovery evidence and [pilot gate](#pilot-release-gate). |
+| Commercial (S)                              | A merchant can onboard, pay for service and obtain support without losing operational history when the plan changes.                                                | Pilot sign-off, terms, support responsibility, recovery objectives and release authorization.                                            |
 
 For each pilot combination record venue, outlet scale, channel, role,
 device/OS, printer connection, online and offline actions, peak load,
@@ -179,15 +179,11 @@ For discussion only, an illustrative item could be:
   "category": "Starters",
   "shortcode": "PT01",
   "dietary_tags": ["vegetarian"],
-  "variants": [
-    { "name": "Full", "price": { "amount": "250.00", "currency": "INR" } }
-  ],
+  "variants": [{ "name": "Full", "price": { "amount": "250.00", "currency": "INR" } }],
   "modifier_groups": [
     {
       "name": "Extras",
-      "options": [
-        { "name": "Extra paneer", "price": { "amount": "50.00", "currency": "INR" } }
-      ]
+      "options": [{ "name": "Extra paneer", "price": { "amount": "50.00", "currency": "INR" } }]
     }
   ],
   "outlet_ids": ["outlet-1"],
@@ -286,12 +282,12 @@ Public guidance reviewed 23 December 2026 supports individual permissions,
 discount caps and restricted refunds. It does not establish a complete
 credit or waiver policy. The following are proposed Billnosh controls:
 
-| Operation | Proposed workflow | Required distinction |
-|---|---|---|
-| Customer credit (P01/P05) | Identify the customer, show authorized outstanding balance, allocate approved dues to the invoice and link later collections to open amounts. | Unpaid is not automatically customer credit. Collection is not another sale. |
-| Refund (P04/B06) | Require refund authority, original transaction, reason and refundable balance. Track partial, pending, failed and completed refunds separately. | A refund does not silently void an invoice or restore stock. |
-| Discount (B02/B04) | Apply permitted item or bill reductions before issue. Escalate above staff authority, never above the organization ceiling or stricter outlet cap. | Coupon redemption, approval and tax treatment are separate. |
-| Waiver (P01/P05) | Show the residual amount; require explicit authority, amount, reason and audit trail. Leave any unapproved remainder outstanding. | No automatic write-off, fictitious cash payment or silent invoice edit. |
+| Operation                 | Proposed workflow                                                                                                                                  | Required distinction                                                         |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Customer credit (P01/P05) | Identify the customer, show authorized outstanding balance, allocate approved dues to the invoice and link later collections to open amounts.      | Unpaid is not automatically customer credit. Collection is not another sale. |
+| Refund (P04/B06)          | Require refund authority, original transaction, reason and refundable balance. Track partial, pending, failed and completed refunds separately.    | A refund does not silently void an invoice or restore stock.                 |
+| Discount (B02/B04)        | Apply permitted item or bill reductions before issue. Escalate above staff authority, never above the organization ceiling or stricter outlet cap. | Coupon redemption, approval and tax treatment are separate.                  |
+| Waiver (P01/P05)          | Show the residual amount; require explicit authority, amount, reason and audit trail. Leave any unapproved remainder outstanding.                  | No automatic write-off, fictitious cash payment or silent invoice edit.      |
 
 E01 defines separate grants. R02/R03 distinguish discounts, credit issued,
 collections, refunds and waivers by actor and outlet. Confirm limits, reversal
@@ -548,22 +544,22 @@ person-days**, not calendar promises. Cursor does not remove design,
 integration, review, QA, security, or approval work. Re-estimate each module
 after requirements and wireframes are approved.
 
-| Roadmap stage | Scope and exit outcome | Provisional effort |
-|---|---|---:|
-| 0. Product discovery | Restaurant capability/gap matrix; workflows; MVP boundary; decisions; wireframes; validated acceptance criteria | 10–20 |
-| 1–2. Tenant, employees, access | Platform organization provisioning; secure owner bootstrap; organization/outlet setup; employee accounts; scoped multi-role permissions and audit | 35–60 |
-| 3. Catalog and menus | Typed catalog; organization menus; outlet assignment/inheritance/overrides; public-template copy; tax/pricing model; fast POS selection | 20–35 |
-| 4. Restaurant layout and QR | Floors/tables/seats, table QR, layout, assignment, and approved QR lifecycle | 10–20 |
-| 5. POS and restaurant billing | Orders; POS billing; taxes/discounts/coupons; payments/receipts; invoice controls; desktop, terminal, tablet and phone POS | 25–45 |
-| 6. Kitchen operations | KOT/KDS; routing; preparation status; invoice/KOT amendment boundaries | 15–25 |
-| 7. Customer QR and takeaway | Customer-facing menu, secure table QR ordering, takeaway, and order tracking | 10–20 |
-| 8. Channel integrations | Adapter framework; then estimate each provider after current API access and conformance testing are available | 10–25 per provider (placeholder) |
-| 9. Reporting | Permission-scoped sales, tax, employee, discounts, channels, and reconciliation reports | 10–20 |
-| 10. Desktop/offline | Offline core POS, printing, sync/conflict/reconciliation; device architecture to be decided | 20–40 (highly uncertain) |
-| 11. Full inventory | Ingredients/units/recipes; invoice-finalization-triggered consumption; suppliers, purchasing/receiving, multi-outlet stock, central kitchen, transfers, counts, expiry/batches, forecasting, costing | 40–70 |
-| 12. Mobile | Phone POS and owner/staff workflows; browser/native delivery and sequencing to be decided | 20–40 (highly uncertain) |
-| 13. Broader invoicing/accounting | Sales/purchase documents, returns/notes, balances, payment reconciliation; exact accounting and statutory scope to be defined | 25–45 |
-| Pilot/hardening | Security/tenant isolation, finance and inventory reconciliation, accessibility/device testing, restore/operations checks, pilot feedback | 15–25 |
+| Roadmap stage                    | Scope and exit outcome                                                                                                                                                                               |               Provisional effort |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------: |
+| 0. Product discovery             | Restaurant capability/gap matrix; workflows; MVP boundary; decisions; wireframes; validated acceptance criteria                                                                                      |                            10–20 |
+| 1–2. Tenant, employees, access   | Platform organization provisioning; secure owner bootstrap; organization/outlet setup; employee accounts; scoped multi-role permissions and audit                                                    |                            35–60 |
+| 3. Catalog and menus             | Typed catalog; organization menus; outlet assignment/inheritance/overrides; public-template copy; tax/pricing model; fast POS selection                                                              |                            20–35 |
+| 4. Restaurant layout and QR      | Floors/tables/seats, table QR, layout, assignment, and approved QR lifecycle                                                                                                                         |                            10–20 |
+| 5. POS and restaurant billing    | Orders; POS billing; taxes/discounts/coupons; payments/receipts; invoice controls; desktop, terminal, tablet and phone POS                                                                           |                            25–45 |
+| 6. Kitchen operations            | KOT/KDS; routing; preparation status; invoice/KOT amendment boundaries                                                                                                                               |                            15–25 |
+| 7. Customer QR and takeaway      | Customer-facing menu, secure table QR ordering, takeaway, and order tracking                                                                                                                         |                            10–20 |
+| 8. Channel integrations          | Adapter framework; then estimate each provider after current API access and conformance testing are available                                                                                        | 10–25 per provider (placeholder) |
+| 9. Reporting                     | Permission-scoped sales, tax, employee, discounts, channels, and reconciliation reports                                                                                                              |                            10–20 |
+| 10. Desktop/offline              | Offline core POS, printing, sync/conflict/reconciliation; device architecture to be decided                                                                                                          |         20–40 (highly uncertain) |
+| 11. Full inventory               | Ingredients/units/recipes; invoice-finalization-triggered consumption; suppliers, purchasing/receiving, multi-outlet stock, central kitchen, transfers, counts, expiry/batches, forecasting, costing |                            40–70 |
+| 12. Mobile                       | Phone POS and owner/staff workflows; browser/native delivery and sequencing to be decided                                                                                                            |         20–40 (highly uncertain) |
+| 13. Broader invoicing/accounting | Sales/purchase documents, returns/notes, balances, payment reconciliation; exact accounting and statutory scope to be defined                                                                        |                            25–45 |
+| Pilot/hardening                  | Security/tenant isolation, finance and inventory reconciliation, accessibility/device testing, restore/operations checks, pilot feedback                                                             |                            15–25 |
 
 These are broad planning bands and may overlap only where teams can work
 independently without crossing unapproved dependencies. Do not convert them
@@ -606,12 +602,12 @@ F03 to the UI engineer; one then takes F01. Allow 9 elapsed working days for
 that wave, 4 for F04 and 5 for F05: 23 PD, 18 elapsed working days, about
 1.2 nominal months before contingency. This is an example, not a start date.
 
-| Capacity evidence required | Responsible role and effect |
-|---|---|
-| Named contributors, available hours/week, leave, other work, start date and integration reviewer | Engineering lead replaces nominal availability with actual focused days by skill; a single developer uses lean, not two parallel agents. |
-| Design, merchant and finance availability | Product lead books cashier, waiter, kitchen, stock and closing-manager input for peak and close, plus GST review before A08/B05. Record unavailable review windows separately. |
-| Device procurement, partner approval, support coverage and incident ownership | Operations records actual dates and reserved staff time; subtract support duty from engineering capacity and add only non-overlapping waits. |
-| Accepted effort and elapsed time per task | Recalculate after F and each integration milestone. Retain the baseline, report variance and update remaining waves rather than equating AI output with extra staff. |
+| Capacity evidence required                                                                       | Responsible role and effect                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Named contributors, available hours/week, leave, other work, start date and integration reviewer | Engineering lead replaces nominal availability with actual focused days by skill; a single developer uses lean, not two parallel agents.                                       |
+| Design, merchant and finance availability                                                        | Product lead books cashier, waiter, kitchen, stock and closing-manager input for peak and close, plus GST review before A08/B05. Record unavailable review windows separately. |
+| Device procurement, partner approval, support coverage and incident ownership                    | Operations records actual dates and reserved staff time; subtract support duty from engineering capacity and add only non-overlapping waits.                                   |
+| Accepted effort and elapsed time per task                                                        | Recalculate after F and each integration milestone. Retain the baseline, report variance and update remaining waves rather than equating AI output with extra staff.           |
 
 - **Lean:** one experienced full-stack engineer, one workstream, 15 effective
   engineering days/month. Bring in fractional Rust, device and operations
@@ -644,29 +640,29 @@ contingency. Divide by 15/15/16 respectively for nominal calendar months.
 The last column is the sum of the longest task in each wave with unlimited
 staff; a fourth contributor cannot eliminate these dependencies.
 
-| Epic | Tasks | PD | Lean | Balanced | Accelerated | Serial floor |
-|---|---:|---:|---:|---:|---:|---:|
-| F Runtime and contracts | 5 | 23 | 23 | 18 | 14 | 14 |
-| A Platform and outlets | 8 | 59 | 59 | 36 | 33 | 33 |
-| E Employee authority | 4 | 29 | 29 | 23 | 23 | 23 |
-| C Catalog | 7 | 50 | 50 | 31 | 31 | 31 |
-| D Dining | 3 | 20 | 20 | 14 | 14 | 14 |
-| O Order entry | 4 | 34 | 34 | 19 | 19 | 19 |
-| B Invoicing | 7 | 57 | 57 | 42 | 35 | 35 |
-| P Payments | 5 | 41 | 41 | 29 | 29 | 29 |
-| K Kitchen | 4 | 29 | 29 | 24 | 24 | 24 |
-| Q Direct ordering | 5 | 36 | 36 | 24 | 24 | 24 |
-| I External channels | 6 | 66 | 66 | 43 | 31 | 31 |
-| R Closing and reports | 4 | 33 | 33 | 18 | 18 | 18 |
-| L Offline | 7 | 73 | 73 | 47 | 47 | 47 |
-| N Stock and recipes | 6 | 55 | 55 | 33 | 30 | 30 |
-| U Procurement and production | 6 | 54 | 54 | 28 | 28 | 28 |
-| M Mobile | 3 | 30 | 30 | 22 | 22 | 22 |
-| G Live operations | 4 | 38 | 38 | 28 | 20 | 20 |
-| S Commercial accounts | 4 | 33 | 33 | 26 | 26 | 26 |
-| H Accounting | 4 | 42 | 42 | 33 | 33 | 33 |
-| X Extended operations | 12 | 107 | 107 | 62 | 45 | 41 |
-| J Optional migration | 4 | 34 | 34 | 22 | 20 | 20 |
+| Epic                         | Tasks |  PD | Lean | Balanced | Accelerated | Serial floor |
+| ---------------------------- | ----: | --: | ---: | -------: | ----------: | -----------: |
+| F Runtime and contracts      |     5 |  23 |   23 |       18 |          14 |           14 |
+| A Platform and outlets       |     8 |  59 |   59 |       36 |          33 |           33 |
+| E Employee authority         |     4 |  29 |   29 |       23 |          23 |           23 |
+| C Catalog                    |     7 |  50 |   50 |       31 |          31 |           31 |
+| D Dining                     |     3 |  20 |   20 |       14 |          14 |           14 |
+| O Order entry                |     4 |  34 |   34 |       19 |          19 |           19 |
+| B Invoicing                  |     7 |  57 |   57 |       42 |          35 |           35 |
+| P Payments                   |     5 |  41 |   41 |       29 |          29 |           29 |
+| K Kitchen                    |     4 |  29 |   29 |       24 |          24 |           24 |
+| Q Direct ordering            |     5 |  36 |   36 |       24 |          24 |           24 |
+| I External channels          |     6 |  66 |   66 |       43 |          31 |           31 |
+| R Closing and reports        |     4 |  33 |   33 |       18 |          18 |           18 |
+| L Offline                    |     7 |  73 |   73 |       47 |          47 |           47 |
+| N Stock and recipes          |     6 |  55 |   55 |       33 |          30 |           30 |
+| U Procurement and production |     6 |  54 |   54 |       28 |          28 |           28 |
+| M Mobile                     |     3 |  30 |   30 |       22 |          22 |           22 |
+| G Live operations            |     4 |  38 |   38 |       28 |          20 |           20 |
+| S Commercial accounts        |     4 |  33 |   33 |       26 |          26 |           26 |
+| H Accounting                 |     4 |  42 |   42 |       33 |          33 |           33 |
+| X Extended operations        |    12 | 107 |  107 |       62 |          45 |           41 |
+| J Optional migration         |     4 |  34 |   34 |       22 |          20 |           20 |
 
 ### Phase and release windows
 
@@ -677,15 +673,15 @@ and sign-off before commercial operation; carry it forward once. These are
 sensitivity bands, not statistical confidence intervals. Phase PD are
 incremental; cumulative PD include preceding phases once.
 
-| Phase ending at milestone | Phase PD | Cumulative PD | Lean | Balanced | Accelerated |
-|---|---:|---:|---:|---:|---:|
-| F-A-E: authorized outlet | 111 | 111 | 8.5-10.0 | 5.9-6.9 | 5.0-5.9 |
-| C-D-O-B-P-K: internal service | 231 | 342 | 26.2-30.8 | 18.1-21.2 | 16.0-18.7 |
-| Q-I-R: connected sales and close | 135 | 477 | 36.6-42.9 | 24.6-28.9 | 21.2-24.9 |
-| L-N-U-M-G: broad pilot entry | 250 | 727 | 55.7-65.4 | 36.7-43.1 | 31.8-37.3 |
-| S: first paid release | 33 | 760 | 59.3-70.4 | 39.7-47.5 | 34.6-41.5 |
-| H-X: modeled enterprise scope | 149 | 909 | 70.7-83.8 | 47.0-56.0 | 40.2-48.1 |
-| J: if all modeled imports approved | 34 | 943 | 73.3-86.9 | 48.7-58.0 | 41.7-49.8 |
+| Phase ending at milestone          | Phase PD | Cumulative PD |      Lean |  Balanced | Accelerated |
+| ---------------------------------- | -------: | ------------: | --------: | --------: | ----------: |
+| F-A-E: authorized outlet           |      111 |           111 |  8.5-10.0 |   5.9-6.9 |     5.0-5.9 |
+| C-D-O-B-P-K: internal service      |      231 |           342 | 26.2-30.8 | 18.1-21.2 |   16.0-18.7 |
+| Q-I-R: connected sales and close   |      135 |           477 | 36.6-42.9 | 24.6-28.9 |   21.2-24.9 |
+| L-N-U-M-G: broad pilot entry       |      250 |           727 | 55.7-65.4 | 36.7-43.1 |   31.8-37.3 |
+| S: first paid release              |       33 |           760 | 59.3-70.4 | 39.7-47.5 |   34.6-41.5 |
+| H-X: modeled enterprise scope      |      149 |           909 | 70.7-83.8 | 47.0-56.0 |   40.2-48.1 |
+| J: if all modeled imports approved |       34 |           943 | 73.3-86.9 | 48.7-58.0 |   41.7-49.8 |
 
 ### What controls delivery
 
@@ -975,14 +971,14 @@ establish a connector fee or Billnosh price. Record unknown costs as unknown,
 not zero. The [pilot matrix](restaurant-operations.md#pilot-evidence-and-acceptance-targets)
 is a separate device and operational dependency.
 
-| Work | Public evidence and commercial status | Required before relying on it |
-|---|---|---|
-| I03 Zomato | [POS overview](https://www.zomato.com/developer/integration/docs/overview/) describes menu, availability, order acceptance/rejection, updates and webhook configuration. Search-index evidence; direct critical-list refresh timed out. No verified fee. | Obtain current partner documentation, sandbox, outlet consent, supported writes, event guarantees, certification, fees and settlement data. |
-| I04 Swiggy | Reference material advertises order integration. Direct restaurant POS API access, menu-write parity and price were not verified. | Obtain written partner scope, onboarding and pricing independently. Consumer ordering APIs are not proof of merchant access. |
-| I01-I04 intermediary option | [UrbanPiper partner route](https://www.urbanpiper.com/partner-with-us) advertises a flat fee; [India Hub](https://www.urbanpiper.com/in/hub) describes scale/volume pricing. Different offers; no applicable written quote. | Compare partner fee, minimums, supported channels, SLA, exit/data portability and responsibilities. Restaurant marketplace commissions may still apply. |
+| Work                           | Public evidence and commercial status                                                                                                                                                                                                                                                  | Required before relying on it                                                                                                                                                                                          |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| I03 Zomato                     | [POS overview](https://www.zomato.com/developer/integration/docs/overview/) describes menu, availability, order acceptance/rejection, updates and webhook configuration. Search-index evidence; direct critical-list refresh timed out. No verified fee.                               | Obtain current partner documentation, sandbox, outlet consent, supported writes, event guarantees, certification, fees and settlement data.                                                                            |
+| I04 Swiggy                     | Reference material advertises order integration. Direct restaurant POS API access, menu-write parity and price were not verified.                                                                                                                                                      | Obtain written partner scope, onboarding and pricing independently. Consumer ordering APIs are not proof of merchant access.                                                                                           |
+| I01-I04 intermediary option    | [UrbanPiper partner route](https://www.urbanpiper.com/partner-with-us) advertises a flat fee; [India Hub](https://www.urbanpiper.com/in/hub) describes scale/volume pricing. Different offers; no applicable written quote.                                                            | Compare partner fee, minimums, supported channels, SLA, exit/data portability and responsibilities. Restaurant marketplace commissions may still apply.                                                                |
 | P03/P04 online gateway example | [Razorpay pricing](https://razorpay.com/blog/razorpay-payment-gateway-pricing-explained/) illustrates 2% plus applicable GST for standard domestic processing. INR 100,000 at 2% plus 18% tax on the fee gives INR 2,360. Not a universal UPI, physical terminal or SaaS renewal rate. | [Sandbox and live access differ](https://razorpay.com/docs/payments/dashboard/test-live-modes). Confirm merchant activation, who collects funds, settlement cycle, disputes, refund fees, optional services and taxes. |
-| I05/Q05/X08 messaging | [WhatsApp platform rates](https://business.whatsapp.com/products/platform-pricing#rates) depend on destination, category and current delivery rules. No confirmed Billnosh rate. | Confirm business onboarding, templates, consent, chargeable deliveries, intermediary markup and opt-out. Messaging access alone is not an ordering integration. |
-| S03 subscriptions | No recurring-payment agreement established. | Obtain a separate quote for mandates, retries, renewals, cancellations and settlement. Do not assume P03 covers platform billing. |
+| I05/Q05/X08 messaging          | [WhatsApp platform rates](https://business.whatsapp.com/products/platform-pricing#rates) depend on destination, category and current delivery rules. No confirmed Billnosh rate.                                                                                                       | Confirm business onboarding, templates, consent, chargeable deliveries, intermediary markup and opt-out. Messaging access alone is not an ordering integration.                                                        |
+| S03 subscriptions              | No recurring-payment agreement established.                                                                                                                                                                                                                                            | Obtain a separate quote for mandates, retries, renewals, cancellations and settlement. Do not assume P03 covers platform billing.                                                                                      |
 
 Recommend obtaining direct channel terms first and pricing an intermediary
 in parallel. Direct adapters cost more engineering and maintenance but
@@ -1007,4 +1003,3 @@ provider specification and do not establish API access:
 - [Zomato POS integration critical feature list](https://www.zomato.com/developer/integration/docs/getting-started/critical-feature-list/)
 - [Zomato add-menu integration guidance](https://www.zomato.com/developer/integration/docs/getting-started/development-for-integration/menu-integration-flow/add-menu/)
 - [Zomato Restaurant Partner app](https://play.google.com/store/apps/details?id=com.application.services.partner&hl=en)
-
